@@ -4,7 +4,8 @@ permissions:
   contents: read
 jobs:
   offline:
-    runs-on: ubuntu-latest
+    # Python 3.12.11 has a setup-python build for Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     env:
       AGENT_LLM_MODE: offline
       OMP_NUM_THREADS: '1'
