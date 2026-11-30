@@ -1,0 +1,3 @@
+# Optional. Provide local weights via RAG_EMBEDDING_PATH and RAG_RERANKER_PATH.
+torch==2.8.0
+sentence-transformers==5.1.0

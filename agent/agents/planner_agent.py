@@ -1,76 +1,87 @@
-# -*- coding: utf-8 -*-
-"""
-Planner Agent — reads user_input, decides which of Material / Carbon /
-Market / ESG / Policy agents this question actually needs, and writes
-that decision into state["task_plan"]. Every other agent node checks its
-own flag in task_plan before doing (expensive) work.
-"""
-import logging
-from agent.llm.service import llm_service, LLMServiceError
+"""Rule-based intent with optional schema-checked language calls."""
+import os
+import re
+
+from pydantic import BaseModel, Field
+
+from agent.llm.service import LLMServiceError, llm_service
 from agent.models.state import CarbonState
+from agent.runtime import current_run
 
-logger = logging.getLogger("agent.planner")
-
-SYSTEM_PROMPT = """你是"碳循景"平台的 Planner Agent，负责理解用户关于建筑固废资源化 /
-碳减排的问题，并判断完成这个问题需要调用哪些下游 Agent。
-
-下游 Agent 及职责：
-- material: 建筑垃圾资源化分析（可回收率、推荐再生产品、转化比例、资源化方案）
-- carbon: 碳减排核算（CO2减排量、减排因子、碳积分）
-- market: 供需匹配（推荐采购方/项目、距离、预估收益）
-- esg: ESG贡献评估（ESG评分、SDG映射、摘要）
-- policy: 政策匹配（双碳/建筑垃圾资源化/上海地方政策、可申请补贴、合规建议）
-
-只输出 JSON，不要输出其他文字，格式：
-{"needs_material": bool, "needs_carbon": bool, "needs_market": bool,
- "needs_esg": bool, "needs_policy": bool, "reasoning": "一句话说明判断依据"}
-
-判断原则：
-- 提到具体材料/吨数/如何处理 → needs_material = true
-- 提到碳减排/CO2/碳积分/核算 → needs_carbon = true
-- 提到卖/采购/项目匹配/收益 → needs_market = true
-- 提到ESG/SDG/企业社会责任/可持续披露 → needs_esg = true
-- 提到政策/补贴/合规/双碳政策 → needs_policy = true
-- 一个笼统的问题（如"1200吨混凝土如何资源化利用？"）通常至少需要 material 和 carbon，
-  如果问题看起来需要完整报告（用户提到"报告"/"综合分析"/"完整方案"），把相关的都设为 true。
-"""
+INTENTS = {
+    "material": ("吨", "混凝土", "砖", "废料", "资源化", "回收", "建渣", "砂浆", "骨料", "筛分", "25177", "25176"),
+    "carbon": ("碳", "co2", "减排", "积分", "ipcc", "排放"),
+    "market": ("卖", "采购", "供需", "匹配", "收益", "买家"),
+    "esg": ("esg", "sdg", "披露", "gri", "ifrs", "供应链透明", "健康安全"),
+    "policy": ("政策", "补贴", "合规", "双碳", "规划", "政府投资"),
+}
+CURRENT_ONLY = re.compile(r"官方核证.{0,10}(证书|编号)|(?:最新|本月|今年).{0,25}(?:截止|限值|电网排放因子|补贴|原文)")
 
 
-def planner_node(state: CarbonState) -> dict:
-    user_input = state["user_input"]
-    try:
-        plan = llm_service.chat_json(
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": user_input},
-            ],
-            temperature=0.1,
-        )
-    except (LLMServiceError, Exception) as e:  # noqa: BLE001
-        logger.warning("planner LLM call failed (%s) — falling back to heuristic plan", e)
-        plan = _heuristic_plan(user_input)
-
-    # normalize / guard against a malformed LLM response
-    normalized = {
-        "needs_material": bool(plan.get("needs_material", True)),
-        "needs_carbon": bool(plan.get("needs_carbon", True)),
-        "needs_market": bool(plan.get("needs_market", False)),
-        "needs_esg": bool(plan.get("needs_esg", False)),
-        "needs_policy": bool(plan.get("needs_policy", False)),
-        "reasoning": plan.get("reasoning", ""),
-    }
-    return {"task_plan": normalized}
+class Plan(BaseModel):
+    needs_material: bool
+    needs_carbon: bool
+    needs_market: bool
+    needs_esg: bool
+    needs_policy: bool
 
 
-def _heuristic_plan(text: str) -> dict:
-    """Offline fallback if DeepSeek is unreachable — simple keyword routing
-    so the graph still produces a usable (if less nuanced) result."""
-    t = text or ""
-    return {
-        "needs_material": any(k in t for k in ["吨", "混凝土", "砖", "废料", "资源化", "回收"]),
-        "needs_carbon": any(k in t for k in ["碳", "co2", "CO2", "减排", "积分"]),
-        "needs_market": any(k in t for k in ["卖", "采购", "匹配", "收益", "买家"]),
-        "needs_esg": any(k in t for k in ["esg", "ESG", "sdg", "SDG", "可持续披露"]),
-        "needs_policy": any(k in t for k in ["政策", "补贴", "合规", "双碳"]),
-        "reasoning": "DeepSeek 不可用，使用关键词兜底规则判断任务需求。",
-    }
+class Rewrite(BaseModel):
+    query: str = Field(min_length=1, max_length=200)
+
+
+def plan_intent(text, want_report=False):
+    text = text.casefold()
+    comprehensive = any(word in text for word in ("综合分析", "完整方案", "综合报告", "完整报告"))
+    return {f"needs_{name}": (want_report and comprehensive) or any(word in text for word in words)
+            for name, words in INTENTS.items()}
+
+
+def resolve_followup(question, memory):
+    if not re.search(r"这个|上次|刚才|继续|该项目|再算", question):
+        return question
+    concrete = next((line.split("用户:", 1)[-1].strip() for line in memory.splitlines()
+                     if line.startswith("近期对话") and "用户:" in line), "")
+    if not concrete and "上次" in question:
+        concrete = next((line.split("用户:", 1)[-1].strip() for line in memory.splitlines()
+                         if line.startswith("历史用户陈述") and "用户:" in line), "")
+    confirmed_qty = re.search(r"用户确认事实 v\d+：混凝土吨数 = (\d{1,10}(?:\.\d{1,4})?)(?:\s*吨)?$", memory, re.M)
+    if confirmed_qty and "吨" not in question:
+        return question + f"\n用户确认工作数据：混凝土 {confirmed_qty[1]} 吨"
+    return f"{question}\n近期用户输入：{concrete}" if concrete else question
+
+
+async def planner_node(state: CarbonState):
+    query = state["user_input"]
+    effective = resolve_followup(query, state.get("memory_context", ""))
+    rules = plan_intent(effective, state.get("want_report", False))
+    plan = rules
+    errors = []
+    unsupported = bool(CURRENT_ONLY.search(query))
+    reason = "规则识别"
+    if unsupported:
+        return {"task_plan": {**{key: False for key in rules}, "reasoning": "现有资料无法核实请求"},
+                "retrieval_query": "", "abstain": True}
+    if llm_service.enabled() and (not any(rules.values()) or os.getenv("AGENT_MODEL_POLICY") == "all_high"):
+        try:
+            result = await llm_service.structured("intent",
+                "为建筑固废助手标注意图。只输出 JSON 布尔字段 needs_material、needs_carbon、needs_market、needs_esg、needs_policy。",
+                {"question": query}, Plan, lambda: rules)
+            plan = {key: rules[key] or enabled for key, enabled in result.model_dump().items()}
+            reason = "模型分类与规则约束"
+        except LLMServiceError as exc:
+            errors.append({"node": "planner", "category": exc.category})
+    rewritten = effective
+    if llm_service.enabled() and os.getenv("AGENT_QUERY_REWRITE") == "1" and any(plan.values()):
+        try:
+            result = await llm_service.structured("rewrite",
+                "提取建筑固废检索关键词。保留原数字和标准号。JSON 仅含字符串 query。",
+                {"question": query}, Rewrite, lambda: {"query": query[:200]}, max_tokens=150)
+            rewritten = effective + "\n" + result.query
+        except LLMServiceError as exc:
+            errors.append({"node": "planner", "category": exc.category})
+    run = current_run.get()
+    if run:
+        run.span("route", node="planner", routing_reason=reason, routing_method="model+rule" if plan is not rules else "rule")
+    return {"task_plan": {**plan, "reasoning": reason}, "retrieval_query": rewritten,
+            "resolved_input": effective, "errors": errors}

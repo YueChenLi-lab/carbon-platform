@@ -13,7 +13,7 @@ import requests
 from flask import Flask, request, jsonify, g, send_from_directory, abort
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DB_PATH = os.path.join(BASE_DIR, "carbon.db")
+DB_PATH = os.environ.get("CARBON_DB_PATH", os.path.join(BASE_DIR, "carbon.db"))
 UPLOAD_ROOT = os.path.join(BASE_DIR, "uploads")
 PRODUCT_UPLOAD_DIR = os.path.join(UPLOAD_ROOT, "products")
 MAP_UPLOAD_DIR = os.path.join(UPLOAD_ROOT, "map")
@@ -490,33 +490,52 @@ def api_esg():
 # no business logic. If the agent service is down, callers get a clear
 # 503 instead of a confusing connection-refused stack trace.
 # ---------------------------------------------------------------------------
-def _proxy_to_agent(method, path, **kwargs):
+def _proxy_to_agent(method, path, *, stream=False, **kwargs):
+    headers = {name: request.headers[name] for name in ("Authorization", "Idempotency-Key")
+               if name in request.headers}
     try:
-        resp = requests.request(method, f"{AGENT_SERVICE_URL}{path}", timeout=60, **kwargs)
-        return jsonify(resp.json()), resp.status_code
-    except requests.exceptions.RequestException as e:
-        return jsonify({"error": f"Agent 服务不可用: {e}"}), 503
+        upstream = requests.request(method, f"{AGENT_SERVICE_URL}{path}", headers=headers,
+                                    timeout=(3, 65), stream=stream, **kwargs)
+        if stream and upstream.ok and "text/event-stream" in upstream.headers.get("Content-Type", ""):
+            from flask import Response
+            def chunks():
+                with upstream:
+                    yield from upstream.iter_content(chunk_size=None)
+            response = Response(chunks(), content_type="text/event-stream; charset=utf-8", headers={
+                "Cache-Control": "no-cache, no-transform", "X-Accel-Buffering": "no",
+                "X-Trace-ID": upstream.headers.get("X-Trace-ID", ""),
+            })
+            response.call_on_close(upstream.close)
+            return response
+        with upstream:
+            return jsonify(upstream.json()), upstream.status_code
+    except requests.exceptions.RequestException:
+        return jsonify({"error": "Agent 服务不可用"}), 503
 
 
-@app.route("/api/agent/chat", methods=["POST"])
-def agent_chat():
-    return _proxy_to_agent("POST", "/chat", json=request.get_json(force=True, silent=True) or {})
+@app.post('/api/agent/<any(chat,report,"project-analysis"):action>')
+def agent_task(action):
+    return _proxy_to_agent("POST", f"/{action}", json=request.get_json(silent=True) or {})
 
 
-@app.route("/api/agent/report", methods=["POST"])
-def agent_report():
-    return _proxy_to_agent("POST", "/report", json=request.get_json(force=True, silent=True) or {})
+@app.post('/api/agent/stream/<any(chat,report,"project-analysis"):action>')
+def agent_stream(action):
+    return _proxy_to_agent("POST", f"/stream/{action}", stream=True, json=request.get_json(silent=True) or {})
 
 
-@app.route("/api/agent/project-analysis", methods=["POST"])
-def agent_project_analysis():
-    return _proxy_to_agent("POST", "/project-analysis", json=request.get_json(force=True, silent=True) or {})
+@app.route("/api/agent/<any(history,facts):resource>", methods=["GET", "DELETE"])
+def agent_memory(resource):
+    return _proxy_to_agent(request.method, f"/{resource}", params=request.args)
 
 
-@app.route("/api/agent/history", methods=["GET"])
-def agent_history():
-    session_id = request.args.get("session_id", "")
-    return _proxy_to_agent("GET", "/history", params={"session_id": session_id})
+@app.put("/api/agent/facts")
+def agent_fact_write():
+    return _proxy_to_agent("PUT", "/facts", json=request.get_json(silent=True) or {})
+
+
+@app.get("/api/agent/health")
+def agent_health():
+    return _proxy_to_agent("GET", "/health")
 
 
 # ---------------------------------------------------------------------------

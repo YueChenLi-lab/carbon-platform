@@ -1,0 +1,83 @@
+{
+  "golden": "carbon-golden-v1",
+  "queries": 48,
+  "k": 5,
+  "index": "7a02bae6f405bf9e4f4cad067408b9ad1242dae6f41c42efd50dd01804fb1429",
+  "chunks": 14,
+  "faiss": "1.12.0",
+  "environment": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.11",
+  "embedding": "local-semantic",
+  "embedding_label": "BAAI/bge-small-zh-v1.5@7999e1d3359715c523056ef9478215996d62a620",
+  "reranker_label": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1@1427fd652930e4ba29e8149678df786c240d8825",
+  "modes": {
+    "bm25": {
+      "status": "measured",
+      "recall": 0.9761904761904762,
+      "mrr": 0.9365079365079365,
+      "ndcg": 0.9448296698007854,
+      "p50_ms": 0.2047,
+      "p95_ms": 0.2898,
+      "citation_precision": 0.22065727699530516,
+      "no_answer_accuracy": 0.3333333333333333,
+      "failed": [
+        "g08",
+        "g45",
+        "g46",
+        "g47",
+        "g48"
+      ]
+    },
+    "dense": {
+      "status": "measured",
+      "recall": 0.9642857142857143,
+      "mrr": 0.9087301587301587,
+      "ndcg": 0.9130153301694784,
+      "p50_ms": 42.8118,
+      "p95_ms": 53.4067,
+      "citation_precision": 0.2857142857142857,
+      "no_answer_accuracy": 0.3333333333333333,
+      "failed": [
+        "g14",
+        "g40",
+        "g45",
+        "g46",
+        "g47",
+        "g48"
+      ]
+    },
+    "hybrid": {
+      "status": "measured",
+      "recall": 1.0,
+      "mrr": 0.9583333333333334,
+      "ndcg": 0.9667277838281233,
+      "p50_ms": 42.9019,
+      "p95_ms": 48.3232,
+      "citation_precision": 0.2191780821917808,
+      "no_answer_accuracy": 0.3333333333333333,
+      "failed": [
+        "g45",
+        "g46",
+        "g47",
+        "g48"
+      ]
+    },
+    "hybrid_rerank": {
+      "status": "measured",
+      "recall": 1.0,
+      "mrr": 0.9761904761904762,
+      "ndcg": 0.98035002530294,
+      "p50_ms": 2793.9028,
+      "p95_ms": 9411.0362,
+      "citation_precision": 0.2146118721461187,
+      "no_answer_accuracy": 0.3333333333333333,
+      "failed": [
+        "g45",
+        "g46",
+        "g47",
+        "g48"
+      ]
+    }
+  },
+  "vector_index": "faiss"
+}

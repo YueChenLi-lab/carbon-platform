@@ -1,0 +1,524 @@
+{
+  "version": "carbon-golden-v1",
+  "annotation": "Codex 依据仓库内容逐题标注，待独立人工复核。锚点定位同一仓库版本的段落。空数组表示现有语料无法回答。",
+  "queries": [
+    {
+      "id": "g01",
+      "category": "policy",
+      "query": "双碳目标提出的两个时间节点是什么？",
+      "relevant": [
+        {
+          "doc_id": "policy",
+          "passage_anchor": "2030 年前碳达峰"
+        }
+      ]
+    },
+    {
+      "id": "g02",
+      "category": "policy",
+      "query": "十四五期间哪个循环经济规划点名建筑垃圾资源化？",
+      "relevant": [
+        {
+          "doc_id": "policy",
+          "passage_anchor": "十四五"
+        }
+      ]
+    },
+    {
+      "id": "g03",
+      "category": "policy",
+      "query": "上海政府投资项目采购再生产品有什么方向？",
+      "relevant": [
+        {
+          "doc_id": "policy",
+          "passage_anchor": "优先采购"
+        }
+      ]
+    },
+    {
+      "id": "g04",
+      "category": "policy",
+      "query": "区级怎么布局建筑渣土资源化处理基地？",
+      "relevant": [
+        {
+          "doc_id": "policy",
+          "passage_anchor": "区级设立"
+        }
+      ]
+    },
+    {
+      "id": "g05",
+      "category": "policy",
+      "query": "部分区能否减免处置费或提供补贴？",
+      "relevant": [
+        {
+          "doc_id": "policy",
+          "passage_anchor": "处置费减免"
+        }
+      ]
+    },
+    {
+      "id": "g06",
+      "category": "policy",
+      "query": "政策摘要提示能作为正式申报的合规意见吗？",
+      "relevant": [
+        {
+          "doc_id": "policy",
+          "passage_anchor": "不构成正式合规意见"
+        }
+      ]
+    },
+    {
+      "id": "g07",
+      "category": "synonym",
+      "query": "处理拆楼产生的钢筋应送到什么产业链？",
+      "relevant": [
+        {
+          "doc_id": "waste_classification",
+          "passage_anchor": "金属回收产业链"
+        }
+      ]
+    },
+    {
+      "id": "g08",
+      "category": "synonym",
+      "query": "废砖头可以铺成道路底层材料吗？",
+      "relevant": [
+        {
+          "doc_id": "waste_classification",
+          "passage_anchor": "砖瓦渣：破碎后可用于路基垫层"
+        }
+      ]
+    },
+    {
+      "id": "g09",
+      "category": "waste",
+      "query": "废砂浆和抹灰面层分选后有哪些用途？",
+      "relevant": [
+        {
+          "doc_id": "waste_classification",
+          "passage_anchor": "分选后可制备再生砂浆"
+        }
+      ]
+    },
+    {
+      "id": "g10",
+      "category": "waste",
+      "query": "木材包装物能混入无机建筑垃圾吗？",
+      "relevant": [
+        {
+          "doc_id": "waste_classification",
+          "passage_anchor": "不与无机固废混料"
+        }
+      ]
+    },
+    {
+      "id": "g11",
+      "category": "waste",
+      "query": "拆除混凝土块破碎后可产出哪些骨料？",
+      "relevant": [
+        {
+          "doc_id": "waste_classification",
+          "passage_anchor": "可破碎为再生粗骨料"
+        }
+      ]
+    },
+    {
+      "id": "g12",
+      "category": "waste",
+      "query": "现场分拣是怎么避免有害物混入的？",
+      "relevant": [
+        {
+          "doc_id": "waste_classification",
+          "passage_anchor": "按材质初步分离"
+        }
+      ]
+    },
+    {
+      "id": "g13",
+      "category": "waste",
+      "query": "破碎筛分按多大粒径划分粗骨料和细骨料？",
+      "relevant": [
+        {
+          "doc_id": "waste_classification",
+          "passage_anchor": "粗骨料 >5mm"
+        }
+      ]
+    },
+    {
+      "id": "g14",
+      "category": "waste",
+      "query": "通过磁选和风选分别去除什么杂质？",
+      "relevant": [
+        {
+          "doc_id": "waste_classification",
+          "passage_anchor": "磁选去除金属"
+        }
+      ]
+    },
+    {
+      "id": "g15",
+      "category": "waste",
+      "query": "GB/T 25177 与 GB/T 25176 各对应什么骨料？",
+      "relevant": [
+        {
+          "doc_id": "waste_classification",
+          "passage_anchor": "GB/T 25177"
+        }
+      ]
+    },
+    {
+      "id": "g16",
+      "category": "waste",
+      "query": "合格骨料可进入哪些砖或透水材料产线？",
+      "relevant": [
+        {
+          "doc_id": "waste_classification",
+          "passage_anchor": "透水材料产线"
+        }
+      ]
+    },
+    {
+      "id": "g17",
+      "category": "numeric",
+      "query": "混凝土块制成粗骨料的演示转化率是多少？",
+      "relevant": [
+        {
+          "doc_id": "waste_classification",
+          "passage_anchor": "60%-75%"
+        }
+      ]
+    },
+    {
+      "id": "g18",
+      "category": "numeric",
+      "query": "用多少吨混凝土废料可以产出一吨再生制品？",
+      "relevant": [
+        {
+          "doc_id": "waste_classification",
+          "passage_anchor": "1.3-1.6 吨"
+        }
+      ]
+    },
+    {
+      "id": "g19",
+      "category": "numeric",
+      "query": "砖瓦渣做路基垫层大概能转化多少？",
+      "relevant": [
+        {
+          "doc_id": "waste_classification",
+          "passage_anchor": "70%-85%"
+        }
+      ]
+    },
+    {
+      "id": "g20",
+      "category": "numeric",
+      "query": "老青砖完好的整料再利用通常占多少比例？",
+      "relevant": [
+        {
+          "doc_id": "waste_classification",
+          "passage_anchor": "20%-40%"
+        }
+      ]
+    },
+    {
+      "id": "g21",
+      "category": "carbon",
+      "query": "建筑固废碳核算的核算边界包含哪三个环节？",
+      "relevant": [
+        {
+          "doc_id": "carbon_accounting",
+          "passage_anchor": "材料替代减排"
+        }
+      ]
+    },
+    {
+      "id": "g22",
+      "category": "carbon",
+      "query": "就地处理如何减少外运带来的排放？",
+      "relevant": [
+        {
+          "doc_id": "carbon_accounting",
+          "passage_anchor": "本地资源化处理相比外运"
+        }
+      ]
+    },
+    {
+      "id": "g23",
+      "category": "carbon",
+      "query": "避免进入填埋或焚烧属于哪种减排？",
+      "relevant": [
+        {
+          "doc_id": "carbon_accounting",
+          "passage_anchor": "末端处置避免减排"
+        }
+      ]
+    },
+    {
+      "id": "g24",
+      "category": "carbon",
+      "query": "IPCC 2006 废弃物章节提供什么填埋甲烷估算参考？",
+      "relevant": [
+        {
+          "doc_id": "carbon_accounting",
+          "passage_anchor": "甲烷排放核算方法"
+        }
+      ]
+    },
+    {
+      "id": "g25",
+      "category": "carbon",
+      "query": "替代法怎样计算再生材料替代天然材料的减排？",
+      "relevant": [
+        {
+          "doc_id": "carbon_accounting",
+          "passage_anchor": "天然材料单位碳排放"
+        }
+      ]
+    },
+    {
+      "id": "g26",
+      "category": "numeric",
+      "query": "天然骨料开采与运输的参考因子区间？",
+      "relevant": [
+        {
+          "doc_id": "carbon_accounting",
+          "passage_anchor": "0.004-0.006"
+        }
+      ]
+    },
+    {
+      "id": "g27",
+      "category": "numeric",
+      "query": "波特兰水泥熟料生产的演示排放因子？",
+      "relevant": [
+        {
+          "doc_id": "carbon_accounting",
+          "passage_anchor": "0.6-0.9"
+        }
+      ]
+    },
+    {
+      "id": "g28",
+      "category": "numeric",
+      "query": "再生骨料破碎筛分能耗的排放因子？",
+      "relevant": [
+        {
+          "doc_id": "carbon_accounting",
+          "passage_anchor": "0.001-0.002"
+        }
+      ]
+    },
+    {
+      "id": "g29",
+      "category": "numeric",
+      "query": "公路运输每吨公里的建筑固废排放系数？",
+      "relevant": [
+        {
+          "doc_id": "carbon_accounting",
+          "passage_anchor": "0.00006-0.0001"
+        }
+      ]
+    },
+    {
+      "id": "g30",
+      "category": "numeric",
+      "query": "1 tCO2e 平台内可兑换多少绿色积分？",
+      "relevant": [
+        {
+          "doc_id": "carbon_accounting",
+          "passage_anchor": "100 绿色积分"
+        }
+      ]
+    },
+    {
+      "id": "g31",
+      "category": "esg",
+      "query": "本地就业和职业健康安全归属 ESG 哪个维度？",
+      "relevant": [
+        {
+          "doc_id": "esg_sdg",
+          "passage_anchor": "职业健康安全"
+        }
+      ]
+    },
+    {
+      "id": "g32",
+      "category": "esg",
+      "query": "碳身份证和供应链透明度属于哪类治理指标？",
+      "relevant": [
+        {
+          "doc_id": "esg_sdg",
+          "passage_anchor": "供应链透明度"
+        }
+      ]
+    },
+    {
+      "id": "g33",
+      "category": "esg",
+      "query": "GRI 306 披露的是哪个专项？",
+      "relevant": [
+        {
+          "doc_id": "esg_sdg",
+          "passage_anchor": "GRI 306"
+        }
+      ]
+    },
+    {
+      "id": "g34",
+      "category": "esg",
+      "query": "IFRS S2 气候披露涉及排放的哪些范围？",
+      "relevant": [
+        {
+          "doc_id": "esg_sdg",
+          "passage_anchor": "ISSB / IFRS S2"
+        }
+      ]
+    },
+    {
+      "id": "g35",
+      "category": "esg",
+      "query": "哪个 SDG 对应可持续城市和社区？",
+      "relevant": [
+        {
+          "doc_id": "esg_sdg",
+          "passage_anchor": "SDG 11"
+        }
+      ]
+    },
+    {
+      "id": "g36",
+      "category": "esg",
+      "query": "负责任消费和生产对应哪个可持续发展目标？",
+      "relevant": [
+        {
+          "doc_id": "esg_sdg",
+          "passage_anchor": "SDG 12"
+        }
+      ]
+    },
+    {
+      "id": "g37",
+      "category": "numeric",
+      "query": "ESG 演示评分中环境、社会、治理按什么权重？",
+      "relevant": [
+        {
+          "doc_id": "esg_sdg",
+          "passage_anchor": "环境40%"
+        }
+      ]
+    },
+    {
+      "id": "g38",
+      "category": "cross",
+      "query": "再生骨料破碎筛分的生产排放因子与加工粒径划分分别如何？",
+      "relevant": [
+        {
+          "doc_id": "carbon_accounting",
+          "passage_anchor": "0.001-0.002"
+        },
+        {
+          "doc_id": "waste_classification",
+          "passage_anchor": "粗骨料 >5mm"
+        }
+      ]
+    },
+    {
+      "id": "g39",
+      "category": "cross",
+      "query": "平台积分和政策匹配提示可以作为官方依据吗？",
+      "relevant": [
+        {
+          "doc_id": "carbon_accounting",
+          "passage_anchor": "CCER"
+        },
+        {
+          "doc_id": "policy",
+          "passage_anchor": "不构成正式合规意见"
+        }
+      ]
+    },
+    {
+      "id": "g40",
+      "category": "cross",
+      "query": "固废分类中混凝土怎么制骨料？其材料替代减排怎么计算？",
+      "relevant": [
+        {
+          "doc_id": "waste_classification",
+          "passage_anchor": "可破碎为再生粗骨料"
+        },
+        {
+          "doc_id": "carbon_accounting",
+          "passage_anchor": "天然材料单位碳排放"
+        }
+      ]
+    },
+    {
+      "id": "g41",
+      "category": "cross",
+      "query": "双碳的目标年份，以及碳减排行动对应的 SDG 是哪个？",
+      "relevant": [
+        {
+          "doc_id": "policy",
+          "passage_anchor": "2030 年前碳达峰"
+        },
+        {
+          "doc_id": "esg_sdg",
+          "passage_anchor": "SDG 13"
+        }
+      ]
+    },
+    {
+      "id": "g42",
+      "category": "cross",
+      "query": "哪些 ESG 维度涉及可追溯性？本地资源化如何减少运输排放？",
+      "relevant": [
+        {
+          "doc_id": "esg_sdg",
+          "passage_anchor": "供应链透明度"
+        },
+        {
+          "doc_id": "carbon_accounting",
+          "passage_anchor": "本地资源化处理相比外运"
+        }
+      ]
+    },
+    {
+      "id": "g43",
+      "category": "no_answer",
+      "query": "月球背面的平均地表温度是多少？",
+      "relevant": []
+    },
+    {
+      "id": "g44",
+      "category": "no_answer",
+      "query": "如何烤一份巧克力曲奇？",
+      "relevant": []
+    },
+    {
+      "id": "g45",
+      "category": "no_answer",
+      "query": "上海各区本月补贴申请截止日是哪天？",
+      "relevant": []
+    },
+    {
+      "id": "g46",
+      "category": "no_answer",
+      "query": "2026 年杨浦某项目的官方核证减排证书编号是什么？",
+      "relevant": []
+    },
+    {
+      "id": "g47",
+      "category": "no_answer",
+      "query": "GB/T 25177 最新版每项检测的精确限值是多少？",
+      "relevant": []
+    },
+    {
+      "id": "g48",
+      "category": "no_answer",
+      "query": "建筑固废核算的最新官方上海电网排放因子是多少？",
+      "relevant": []
+    }
+  ]
+}

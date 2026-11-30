@@ -1,0 +1,81 @@
+{
+  "golden": "carbon-golden-v1",
+  "queries": 48,
+  "k": 5,
+  "index": "7a02bae6f405bf9e4f4cad067408b9ad1242dae6f41c42efd50dd01804fb1429",
+  "chunks": 14,
+  "faiss": "1.12.0",
+  "environment": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.11",
+  "embedding": "hash-ngram-v2",
+  "modes": {
+    "bm25": {
+      "status": "measured",
+      "recall": 0.9761904761904762,
+      "mrr": 0.9365079365079365,
+      "ndcg": 0.9448296698007854,
+      "p50_ms": 0.1762,
+      "p95_ms": 0.2865,
+      "citation_precision": 0.22065727699530516,
+      "no_answer_accuracy": 0.3333333333333333,
+      "failed": [
+        "g08",
+        "g45",
+        "g46",
+        "g47",
+        "g48"
+      ]
+    },
+    "dense": {
+      "status": "measured",
+      "recall": 0.9166666666666666,
+      "mrr": 0.8551587301587301,
+      "ndcg": 0.8587169395421004,
+      "p50_ms": 0.3097,
+      "p95_ms": 0.4744,
+      "citation_precision": 0.27388535031847133,
+      "no_answer_accuracy": 0.16666666666666666,
+      "failed": [
+        "g08",
+        "g14",
+        "g22",
+        "g41",
+        "g44",
+        "g45",
+        "g46",
+        "g47",
+        "g48"
+      ]
+    },
+    "hybrid": {
+      "status": "measured",
+      "recall": 0.9642857142857143,
+      "mrr": 0.9007936507936508,
+      "ndcg": 0.9128199447518587,
+      "p50_ms": 0.5935,
+      "p95_ms": 0.789,
+      "citation_precision": 0.2100456621004566,
+      "no_answer_accuracy": 0.16666666666666666,
+      "failed": [
+        "g08",
+        "g41",
+        "g44",
+        "g45",
+        "g46",
+        "g47",
+        "g48"
+      ]
+    },
+    "hybrid_rerank": {
+      "status": "not_verified",
+      "reason": "no local reranker weights"
+    }
+  },
+  "real_semantic": {
+    "status": "not_verified",
+    "reason": "hash embeddings in this run"
+  },
+  "vector_index": "faiss",
+  "embedding_label": null,
+  "reranker_label": null
+}

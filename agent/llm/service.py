@@ -1,134 +1,187 @@
-# -*- coding: utf-8 -*-
-"""
-LLMService — the single, unified entry point for all model calls.
-
-Spec requirement: "禁止 Agent 直接调用 API，统一通过 LLMService".
-No agent file should import `requests`/`openai` and hit DeepSeek directly;
-every agent calls `llm_service.chat(...)` instead. This keeps retries,
-token accounting, and logging in one place, and means swapping DeepSeek
-for Qwen/Kimi/GPT later is a one-file change.
-"""
-import os
-import time
+"""The only outbound model path. Offline by default, budgeted and opt-in."""
+import asyncio
 import json
-import logging
-from dataclasses import dataclass, field
-from typing import List, Dict, Optional
+import math
+import os
+import random
+from datetime import date
+from time import perf_counter
+from typing import Callable
+from urllib.parse import urlsplit
 
-import requests
+import httpx
+from pydantic import BaseModel, ValidationError
 
-logger = logging.getLogger("agent.llm")
-logging.basicConfig(level=logging.INFO)
-
-
-@dataclass
-class TokenUsage:
-    prompt_tokens: int = 0
-    completion_tokens: int = 0
-    total_tokens: int = 0
-    call_count: int = 0
-
-    def add(self, usage: dict):
-        self.prompt_tokens += usage.get("prompt_tokens", 0)
-        self.completion_tokens += usage.get("completion_tokens", 0)
-        self.total_tokens += usage.get("total_tokens", 0)
-        self.call_count += 1
-
-
-@dataclass
-class LLMConfig:
-    api_key: str = field(default_factory=lambda: os.environ.get("DEEPSEEK_API_KEY", ""))
-    base_url: str = field(default_factory=lambda: os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com"))
-    model: str = field(default_factory=lambda: os.environ.get("DEEPSEEK_MODEL", "deepseek-chat"))
-    timeout: int = 60
-    max_retries: int = 3
-    retry_backoff_seconds: float = 1.5
+from agent.memory.context import estimated_tokens
+from agent.runtime import current_node, current_run
 
 
 class LLMServiceError(RuntimeError):
-    pass
+    def __init__(self, category):
+        self.category = category
+        super().__init__(category)
+
+
+def number(value):
+    if not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+        raise LLMServiceError("invalid_rate_or_budget")
+    return value
+
+
+def validate_rates(model, raw):
+    try:
+        rate = raw[model]
+        date.fromisoformat(rate["as_of"])
+        for key in ("input_per_million", "output_per_million"):
+            number(rate[key])
+        number(rate.get("cached_per_million", rate["input_per_million"]))
+    except (TypeError, KeyError, ValueError):
+        raise LLMServiceError("missing_dated_rate") from None
+    return rate
 
 
 class LLMService:
-    """
-    Thin, provider-agnostic wrapper around DeepSeek's OpenAI-compatible
-    /chat/completions endpoint. Swap providers by changing base_url/model
-    (or subclassing) — agents never need to know which provider is behind
-    this class.
-    """
+    def __init__(self):
+        self.process_calls = 0
+        self.process_reserved_usd = 0.0
+        self.slots = asyncio.Semaphore(int(os.getenv("AGENT_LLM_CONCURRENCY", "3")))
 
-    def __init__(self, config: Optional[LLMConfig] = None):
-        self.config = config or LLMConfig()
-        self.usage = TokenUsage()
+    def enabled(self):
+        mode = os.getenv("AGENT_LLM_MODE", "offline")
+        run = current_run.get()
+        return bool(run and (mode == "stub" or (mode == "live" and run.allow_remote)))
 
-    def _headers(self):
-        if not self.config.api_key:
-            raise LLMServiceError(
-                "DEEPSEEK_API_KEY is not set. Export it as an environment variable "
-                "(never hardcode it in source or commit it)."
-            )
-        return {
-            "Authorization": f"Bearer {self.config.api_key}",
-            "Content-Type": "application/json",
-        }
+    def route(self, task):
+        high = os.getenv("AGENT_HIGH_MODEL") or os.getenv("DEEPSEEK_MODEL", "")
+        small = os.getenv("AGENT_SMALL_MODEL", "")
+        if task == "report" or os.getenv("AGENT_MODEL_POLICY") == "all_high":
+            return high, "report_synthesis" if task == "report" else "comparison_all_high"
+        if small:
+            return small, "bounded_language_task"
+        return high, "small_model_unconfigured"
 
-    def chat(
-        self,
-        messages: List[Dict[str, str]],
-        temperature: float = 0.3,
-        max_tokens: int = 1500,
-        response_format_json: bool = False,
-    ) -> str:
-        """
-        messages: [{"role": "system"|"user"|"assistant", "content": "..."}]
-        Returns the assistant's text content. Raises LLMServiceError after
-        exhausting retries.
-        """
-        url = f"{self.config.base_url.rstrip('/')}/chat/completions"
-        payload = {
-            "model": self.config.model,
-            "messages": messages,
-            "temperature": temperature,
-            "max_tokens": max_tokens,
-        }
-        if response_format_json:
-            payload["response_format"] = {"type": "json_object"}
-
-        last_err = None
-        for attempt in range(1, self.config.max_retries + 1):
+    def reserve(self, model, input_tokens, output_tokens, mode):
+        run = current_run.get()
+        if not run or run.calls >= int(os.getenv("AGENT_MAX_MODEL_CALLS", "4")):
+            raise LLMServiceError("request_call_budget")
+        rate, reserved = None, 0
+        if mode == "live":
             try:
-                resp = requests.post(
-                    url, headers=self._headers(), json=payload, timeout=self.config.timeout
-                )
-                if resp.status_code == 429 or resp.status_code >= 500:
-                    raise LLMServiceError(f"DeepSeek transient error {resp.status_code}: {resp.text[:300]}")
-                resp.raise_for_status()
-                data = resp.json()
-                usage = data.get("usage", {})
-                self.usage.add(usage)
-                logger.info(
-                    "deepseek call ok attempt=%s tokens=%s total_calls=%s",
-                    attempt, usage.get("total_tokens"), self.usage.call_count,
-                )
-                return data["choices"][0]["message"]["content"]
-            except Exception as e:  # noqa: BLE001 - deliberately broad, we retry any failure
-                last_err = e
-                logger.warning("deepseek call failed attempt=%s/%s err=%s", attempt, self.config.max_retries, e)
-                if attempt < self.config.max_retries:
-                    time.sleep(self.config.retry_backoff_seconds * attempt)
-        raise LLMServiceError(f"DeepSeek call failed after {self.config.max_retries} attempts: {last_err}")
+                rates = json.loads(os.getenv("AGENT_RATES_JSON", "{}"))
+                process_max = int(os.getenv("AGENT_LIVE_PROCESS_CALLS", "0"))
+                process_usd = number(float(os.getenv("AGENT_LIVE_PROCESS_USD", "0")))
+                request_usd = number(float(os.getenv("AGENT_LIVE_REQUEST_USD", "0")))
+            except ValueError:
+                raise LLMServiceError("invalid_rate_or_budget") from None
+            rate = validate_rates(model, rates)
+            reserved = (input_tokens * max(rate["input_per_million"],
+                                          rate.get("cached_per_million", 0)) +
+                        output_tokens * rate["output_per_million"]) / 1e6
+            if (process_max < 1 or process_usd <= 0 or request_usd <= 0 or
+                    self.process_calls >= process_max or self.process_reserved_usd + reserved > process_usd
+                    or run.estimated_reserved_usd + reserved > request_usd):
+                raise LLMServiceError("live_budget_exhausted")
+            self.process_calls += 1
+            self.process_reserved_usd += reserved
+        run.calls += 1
+        run.estimated_reserved_usd += reserved
+        return rate, reserved
 
-    def chat_json(self, messages: List[Dict[str, str]], **kwargs) -> dict:
-        """Convenience wrapper for agents that need structured output."""
-        raw = self.chat(messages, response_format_json=True, **kwargs)
-        try:
-            return json.loads(raw)
-        except json.JSONDecodeError:
-            cleaned = raw.strip().strip("`")
-            if cleaned.startswith("json"):
-                cleaned = cleaned[4:]
-            return json.loads(cleaned)
+    async def structured(self, task, system, payload, schema: type[BaseModel],
+                         stub: Callable[[], dict], max_tokens=350):
+        if not self.enabled():
+            raise LLMServiceError("model_unavailable")
+        mode = os.getenv("AGENT_LLM_MODE", "offline")
+        run = current_run.get()
+        primary, reason = self.route(task)
+        if mode == "stub":
+            primary = primary or ("stub-high" if task == "report" or reason == "comparison_all_high"
+                                  else "stub-small")
+        backup = os.getenv("AGENT_BACKUP_MODEL", "")
+        api_key = os.getenv("DEEPSEEK_API_KEY", "")
+        base = urlsplit(os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com"))
+        if mode == "live" and (not api_key or not primary or base.scheme != "https" or
+                               not base.hostname or base.username or base.query or base.fragment):
+            raise LLMServiceError("model_configuration")
+        messages = [{"role": "system", "content": system},
+                    {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}]
+        estimate = sum(estimated_tokens(m["content"]) + 16 for m in messages) + 16
+        if estimate > int(os.getenv("AGENT_PROMPT_TOKEN_BUDGET", "7000")):
+            raise LLMServiceError("prompt_budget_exhausted")
+        last_category = "model_unavailable"
+        attempts = [primary, primary] + ([backup] if backup and backup != primary else [])
+        for index, model in enumerate(attempts):
+            started = perf_counter()
+            usage = {}
+            cached = None
+            cost = None
+            status = "failed"
+            async with self.slots:
+                try:
+                    rate, reserved = self.reserve(model, estimate, max_tokens, mode)
+                except LLMServiceError as exc:
+                    run.span("model_gate", node=current_node.get(), task=task, model=model,
+                             routing_reason=reason, category=exc.category)
+                    raise
+                try:
+                    if mode == "stub":
+                        await asyncio.sleep(float(os.getenv("AGENT_STUB_DELAY", "0")))
+                        raw = stub()
+                        usage = {"prompt_tokens": estimate,
+                                 "completion_tokens": estimated_tokens(json.dumps(raw, ensure_ascii=False))}
+                    else:
+                        async with httpx.AsyncClient(timeout=float(os.getenv("AGENT_MODEL_TIMEOUT", "4")), trust_env=False) as client:
+                            response = await client.post(
+                                base.geturl().rstrip("/") + "/chat/completions",
+                                headers={"Authorization": f"Bearer {api_key}"},
+                                json={"model": model, "messages": messages, "max_tokens": max_tokens,
+                                      "temperature": .1, "response_format": {"type": "json_object"}},
+                            )
+                        if response.status_code in {408, 409, 429} or response.status_code >= 500:
+                            raise LLMServiceError("provider_transient")
+                        if response.is_error or response.is_redirect:
+                            raise LLMServiceError("provider_rejected")
+                        data = response.json()
+                        usage = data.get("usage") or {}
+                        raw = data["choices"][0]["message"]["content"]
+                    cached = usage.get("prompt_cache_hit_tokens")
+                    if cached is None:
+                        cached = (usage.get("prompt_tokens_details") or {}).get("cached_tokens")
+                    if rate and isinstance(usage.get("prompt_tokens"), int) and isinstance(usage.get("completion_tokens"), int):
+                        input_tokens = usage["prompt_tokens"]
+                        hits = min(input_tokens, max(0, cached)) if isinstance(cached, int) else 0
+                        cost = ((input_tokens - hits) * rate["input_per_million"] +
+                                hits * rate.get("cached_per_million", rate["input_per_million"]) +
+                                usage["completion_tokens"] * rate["output_per_million"]) / 1e6
+                    if isinstance(raw, str):
+                        result = schema.model_validate_json(raw, strict=True)
+                    else:
+                        result = schema.model_validate(raw, strict=True)
+                    status = "ok"
+                    return result
+                except asyncio.CancelledError:
+                    status = "cancelled"
+                    raise
+                except LLMServiceError as exc:
+                    last_category = exc.category
+                except httpx.TransportError:
+                    last_category = "provider_transient"
+                except (ValidationError, KeyError, TypeError, ValueError, AttributeError):
+                    last_category = "invalid_model_response"
+                finally:
+                    run.span("model", node=current_node.get(), task=task, model=model, mode=mode,
+                             routing_reason=reason if model == primary else "backup_model",
+                             status=status, category=last_category if status == "failed" else None,
+                             attempt=index+1, elapsed_ms=round((perf_counter()-started)*1000, 3),
+                             input_tokens=usage.get("prompt_tokens"), output_tokens=usage.get("completion_tokens"),
+                             cached_tokens=cached, estimated_tokens=mode == "stub",
+                             estimated_usd=cost, reserved_usd=reserved if rate else None,
+                             rate_as_of=rate["as_of"] if rate else None)
+            if last_category == "provider_rejected":
+                break
+            if index < len(attempts) - 1:
+                await asyncio.sleep(.1 * 2**index + random.uniform(0, .04))
+        raise LLMServiceError(last_category)
 
 
-# module-level singleton — agents import this, never instantiate their own
 llm_service = LLMService()

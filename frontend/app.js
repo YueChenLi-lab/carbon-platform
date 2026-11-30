@@ -1428,7 +1428,8 @@ function EsgPage() {
 function useAgentSession() {
   const ref = useRef(null);
   if (!ref.current) {
-    ref.current = "sess-" + Math.random().toString(36).slice(2) + "-" + Date.now().toString(36);
+    ref.current = sessionStorage.getItem("carbon-agent-session") || browserRequestId();
+    sessionStorage.setItem("carbon-agent-session", ref.current);
   }
   return ref.current;
 }
@@ -1437,12 +1438,13 @@ function MarkdownView({ markdown }) {
   const html = useMemo(() => {
     if (!markdown) return "";
     try {
-      const raw = window.marked ? window.marked.parse(markdown) : markdown;
-      return window.DOMPurify ? window.DOMPurify.sanitize(raw) : raw;
+      if (!window.marked || !window.DOMPurify) return null;
+      return window.DOMPurify.sanitize(window.marked.parse(markdown));
     } catch (e) {
-      return markdown;
+      return null;
     }
   }, [markdown]);
+  if (html === null) return <pre className="whitespace-pre-wrap">{markdown}</pre>;
   return (
     <div
       className="prose-report text-sm leading-relaxed [&_h1]:font-display [&_h1]:text-xl [&_h1]:mt-4 [&_h1]:mb-2
@@ -1453,7 +1455,102 @@ function MarkdownView({ markdown }) {
   );
 }
 
+async function agentStream(action, payload, signal, onEvent) {
+  const response = await fetch(API + "/api/agent/stream/" + action, {
+    method: "POST", signal,
+    headers: { "Content-Type": "application/json", "Accept": "text/event-stream" },
+    body: JSON.stringify({ ...payload, request_id: browserRequestId() }),
+  });
+  if (!response.ok || !response.body || !response.headers.get("Content-Type")?.includes("text/event-stream")) {
+    const error = await response.json().catch(() => ({}));
+    throw new Error(error.error || error.detail || "Agent 服务暂不可用");
+  }
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let pending = "";
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      pending += decoder.decode(value, { stream: !done });
+      const frames = pending.split(/\r?\n\r?\n/);
+      pending = frames.pop();
+      for (const frame of frames) {
+        const lines = frame.split(/\r?\n/);
+        const event = lines.find((line) => line.startsWith("event:"))?.slice(6).trim();
+        const data = lines.filter((line) => line.startsWith("data:")).map((line) => line.slice(5).trimStart());
+        if (!event || !data.length) continue;
+        const record = JSON.parse(data.join("\n"));
+        onEvent(event, record);
+        if (event === "error") throw new Error(record.category || "任务失败");
+        if (event === "completed") return record.result;
+      }
+      if (done) throw new Error("连接已中断，未收到任务结果");
+    }
+  } finally {
+    await reader.cancel().catch(() => {});
+    reader.releaseLock();
+  }
+}
+
+function browserRequestId() {
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function useAgentStream() {
+  const active = useRef(null);
+  const [status, setStatus] = useState("");
+  const [preview, setPreview] = useState("");
+  const [details, setDetails] = useState(null);
+  useEffect(() => () => active.current?.abort(), []);
+  async function run(action, payload) {
+    if (active.current) throw new Error("已有任务正在运行");
+    const controller = new AbortController();
+    active.current = controller;
+    setStatus("正在连接 Agent…");
+    setPreview("");
+    setDetails(null);
+    try {
+      const result = await agentStream(action, payload, controller.signal, (event, record) => {
+        if (event === "node") setStatus(record.node + " · " + ({
+          started: "运行中", ok: "已完成", degraded: "已降级", failed: "失败", skipped: "已跳过",
+        }[record.status] || record.status));
+        if (event === "tool") setStatus("正在整理会话上下文");
+        if (event === "evidence") setStatus("检索到 " + record.count + " 条参考片段");
+        if (event === "text_delta") setPreview((previous) => previous + record.text);
+      });
+      setDetails(result);
+      setStatus(result.status === "partial" ? "已完成，部分环节失败" : "已完成");
+      return result;
+    } catch (error) {
+      setStatus(error.name === "AbortError" ? "已取消" : error.message);
+      throw error;
+    } finally {
+      active.current = null;
+      setPreview("");
+    }
+  }
+  return { run, status, preview, details, cancel: () => active.current?.abort() };
+}
+
+function AgentProgress({ stream, busy }) {
+  return <div aria-live="polite" className="text-sm">
+    {stream.status && <div>{stream.status}</div>}
+    {busy && <button type="button" onClick={stream.cancel} className="btn btn-ghost btn-sm">取消</button>}
+    {stream.preview && <p className="whitespace-pre-wrap">{stream.preview}</p>}
+    {stream.details?.errors?.map((error) => <div key={error.node}>{error.node} · {error.category}</div>)}
+    {!!stream.details?.citations?.length && <details>
+      <summary>引用片段与来源</summary>
+      {stream.details.citations.map((item) => <div key={item.chunk_id} className="mt-2">
+        <strong>{item.title} · {item.section}</strong>
+        <div>{item.chunk_id} · {item.source} · 版本 {item.version} · 日期 {item.date || "未注明"} · {item.verification === "verified" ? "已核验" : "待核验"}</div>
+        <p className="whitespace-pre-wrap">{item.text}</p>
+      </div>)}
+    </details>}
+  </div>;
+}
+
 function AgentChatTab({ sessionId }) {
+  const stream = useAgentStream();
   const toast = useToast();
   const [messages, setMessages] = useState([
     { role: "assistant", content: "你好，我是碳循景 Agent 助手。可以问我建筑固废资源化方案、碳减排核算、供需匹配、ESG 或政策相关的问题。" },
@@ -1468,15 +1565,10 @@ function AgentChatTab({ sessionId }) {
     setInput("");
     setSending(true);
     try {
-      const res = await apiFetch("/api/agent/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ session_id: sessionId, message: text }),
-      });
+      const res = await stream.run("chat", { session_id: sessionId, message: text });
       setMessages((m) => [...m, { role: "assistant", content: res.reply }]);
     } catch (e) {
-      toast(e.message || "Agent 服务暂不可用", "error");
-      setMessages((m) => [...m, { role: "assistant", content: "抱歉，Agent 服务暂时不可用，请稍后再试。" }]);
+      if (e.name !== "AbortError") toast(e.message || "Agent 服务暂不可用", "error");
     } finally {
       setSending(false);
     }
@@ -1493,7 +1585,7 @@ function AgentChatTab({ sessionId }) {
             </div>
           </div>
         ))}
-        {sending && <div className="text-xs text-[var(--graphite-2)] font-mono">Agent 思考中…</div>}
+        <AgentProgress stream={stream} busy={sending} />
       </div>
       <div className="flex gap-2 hairline-t pt-4">
         <input
@@ -1510,6 +1602,7 @@ function AgentChatTab({ sessionId }) {
 }
 
 function AgentProjectTab({ sessionId }) {
+  const stream = useAgentStream();
   const toast = useToast();
   const [projects, setProjects] = useState([]);
   const [projectId, setProjectId] = useState("");
@@ -1525,14 +1618,10 @@ function AgentProjectTab({ sessionId }) {
     setLoading(true);
     setResult(null);
     try {
-      const res = await apiFetch("/api/agent/project-analysis", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ session_id: sessionId, project_id: Number(projectId) }),
-      });
+      const res = await stream.run("project-analysis", { session_id: sessionId, project_id: Number(projectId) });
       setResult(res);
     } catch (e) {
-      toast(e.message || "分析失败", "error");
+      if (e.name !== "AbortError") toast(e.message || "分析失败", "error");
     } finally {
       setLoading(false);
     }
@@ -1550,13 +1639,14 @@ function AgentProjectTab({ sessionId }) {
           {loading ? "分析中…" : "生成项目分析"}
         </button>
       </div>
-      {loading && <Loading label="Agent 正在综合分析" />}
+      <AgentProgress stream={stream} busy={loading} />
       {result && <MarkdownView markdown={result.report_markdown} />}
     </div>
   );
 }
 
 function AgentReportTab({ sessionId }) {
+  const stream = useAgentStream();
   const toast = useToast();
   const [prompt, setPrompt] = useState("");
   const [loading, setLoading] = useState(false);
@@ -1567,14 +1657,10 @@ function AgentReportTab({ sessionId }) {
     setLoading(true);
     setReport("");
     try {
-      const res = await apiFetch("/api/agent/report", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ session_id: sessionId, message: prompt }),
-      });
+      const res = await stream.run("report", { session_id: sessionId, message: prompt });
       setReport(res.report_markdown);
     } catch (e) {
-      toast(e.message || "报告生成失败", "error");
+      if (e.name !== "AbortError") toast(e.message || "报告生成失败", "error");
     } finally {
       setLoading(false);
     }
@@ -1592,7 +1678,7 @@ function AgentReportTab({ sessionId }) {
       <button onClick={generate} disabled={loading} className="btn btn-primary btn-sm w-fit">
         {loading ? "生成中…" : "生成综合报告"}
       </button>
-      {loading && <Loading label="多智能体协同分析中" />}
+      <AgentProgress stream={stream} busy={loading} />
       {report && (
         <div className="hairline-t pt-4">
           <MarkdownView markdown={report} />
@@ -1644,11 +1730,10 @@ function AgentPage() {
   ];
   return (
     <div className="pt-28 pb-24 max-w-4xl mx-auto px-5 md:px-8">
-      <div className="divider-eyebrow mb-3">Multi-Agent · LangGraph · DeepSeek</div>
+      <div className="divider-eyebrow mb-3">LangGraph · 本地知识库</div>
       <h1 className="font-display text-3xl md:text-4xl mb-2">Agent 助手</h1>
       <p className="text-[var(--graphite-2)] mb-8 max-w-2xl">
-        由 Planner / Material / Carbon / Market / ESG / Policy / Report 多智能体协同回答，
-        结合平台真实数据与政策知识库，为资源化利用与碳减排决策提供参考。
+        基于平台记录和本地知识库提供建筑固废资源化参考。碳估算采用演示系数，政策资料为待核验摘要。
       </p>
       <div className="flex gap-2 mb-6 flex-wrap">
         {TABS.map((t) => (

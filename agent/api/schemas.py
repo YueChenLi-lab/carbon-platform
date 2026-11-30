@@ -1,55 +1,41 @@
-# -*- coding: utf-8 -*-
-from typing import List, Optional, Dict, Any
-from pydantic import BaseModel
+from typing import Annotated
+from pydantic import BaseModel, Field, StringConstraints, model_validator
+
+SessionId = Annotated[str, StringConstraints(min_length=1, max_length=120, pattern=r"^[\w.-]+$")]
+RequestKey = Annotated[str, StringConstraints(min_length=1, max_length=100, pattern=r"^[A-Za-z0-9_.-]+$")]
+Message = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=3000)]
 
 
-class ChatRequest(BaseModel):
-    session_id: str
-    message: str
+class AgentRequest(BaseModel):
+    session_id: SessionId
+    request_id: RequestKey | None = None
+    allow_remote: bool = False
 
 
-class ChatResponse(BaseModel):
-    session_id: str
-    reply: str
-    task_plan: Dict[str, Any]
-    materials: Dict[str, Any] = {}
-    carbon_result: Dict[str, Any] = {}
-    market_result: Dict[str, Any] = {}
-    esg_result: Dict[str, Any] = {}
-    policy_result: Dict[str, Any] = {}
+class ChatRequest(AgentRequest):
+    message: Message
 
 
-class ReportRequest(BaseModel):
-    session_id: str
-    message: str
+class ReportRequest(ChatRequest):
+    pass
 
 
-class ReportResponse(BaseModel):
-    session_id: str
-    report_markdown: str
+class ProjectAnalysisRequest(AgentRequest):
+    project_id: int | None = None
+    project_name: Annotated[str, StringConstraints(max_length=150)] | None = None
+    question: Message | None = None
+
+    @model_validator(mode="after")
+    def require_project(self):
+        if self.project_id is None and not self.project_name:
+            raise ValueError("project id or name required")
+        return self
 
 
-class ProjectAnalysisRequest(BaseModel):
-    session_id: str
-    project_id: Optional[int] = None
-    project_name: Optional[str] = None
-    question: Optional[str] = None
-
-
-class ProjectAnalysisResponse(BaseModel):
-    session_id: str
-    project: Dict[str, Any]
-    report_markdown: str
-
-
-class HistoryItem(BaseModel):
-    id: int
-    session_id: str
-    content: str
-    kind: str
-    created_at: str
-
-
-class HistoryResponse(BaseModel):
-    session_id: str
-    items: List[HistoryItem]
+class FactRequest(BaseModel):
+    session_id: SessionId
+    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=50, pattern=r"^[^\r\n]+$")]
+    value: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=220, pattern=r"^[^\r\n]+$")]
+    expected_version: int = Field(ge=0)
+    ttl_days: int = Field(default=30, ge=1, le=365)
+    confirmed: bool
