@@ -1,0 +1,22 @@
+{
+  "waste_classification.md": {
+    "source": "agent/rag/knowledge/waste_classification.md",
+    "verification": "unverified_repository_summary",
+    "visibility": "public"
+  },
+  "carbon_accounting.md": {
+    "source": "agent/rag/knowledge/carbon_accounting.md",
+    "verification": "unverified_repository_summary",
+    "visibility": "public"
+  },
+  "esg_sdg.md": {
+    "source": "agent/rag/knowledge/esg_sdg.md",
+    "verification": "unverified_repository_summary",
+    "visibility": "public"
+  },
+  "policy.md": {
+    "source": "agent/rag/knowledge/policy.md",
+    "verification": "unverified_repository_summary",
+    "visibility": "public"
+  }
+}

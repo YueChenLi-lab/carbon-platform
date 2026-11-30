@@ -58,3 +58,12 @@ def esg_summary() -> Dict[str, Any]:
         "COUNT(*) n FROM map_projects"
     )
     return rows[0] if rows else {"w": 0, "r": 0, "m": 0, "c": 0, "n": 0}
+
+
+def find_project(project_id=None, project_name=None):
+    if project_id is not None:
+        rows = _rows("SELECT * FROM map_projects WHERE id=?", (project_id,))
+    else:
+        rows = _rows("SELECT * FROM map_projects WHERE name LIKE ? ORDER BY id LIMIT 1",
+                     (f"%{project_name}%",))
+    return rows[0] if rows else None

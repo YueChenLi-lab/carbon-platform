@@ -1,0 +1,3581 @@
+[
+  {
+    "mode": "bm25",
+    "id": "g01",
+    "category": "policy",
+    "query": "双碳目标提出的两个时间节点是什么？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "2030 年前碳达峰"
+      }
+    ],
+    "retrieved": [
+      "policy:bb252034001d768e",
+      "policy:e5bf83d537170a6c",
+      "esg_sdg:e707a151b7874307",
+      "esg_sdg:bf0be83804af168a",
+      "esg_sdg:4ff5d775847d2aa7"
+    ],
+    "ms": 0.2021,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g02",
+    "category": "policy",
+    "query": "十四五期间哪个循环经济规划点名建筑垃圾资源化？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "十四五"
+      }
+    ],
+    "retrieved": [
+      "policy:bb252034001d768e",
+      "policy:a2c9394f803d399a",
+      "esg_sdg:e707a151b7874307",
+      "waste_classification:d66dc3a8afbfbaa2",
+      "waste_classification:931bd8b762906883"
+    ],
+    "ms": 0.3278,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g03",
+    "category": "policy",
+    "query": "上海政府投资项目采购再生产品有什么方向？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "优先采购"
+      }
+    ],
+    "retrieved": [
+      "policy:a2c9394f803d399a",
+      "carbon_accounting:6c84662e4915dd98",
+      "policy:e5bf83d537170a6c",
+      "esg_sdg:e707a151b7874307",
+      "carbon_accounting:eef69f4724c78dc0"
+    ],
+    "ms": 0.2826,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g04",
+    "category": "policy",
+    "query": "区级怎么布局建筑渣土资源化处理基地？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "区级设立"
+      }
+    ],
+    "retrieved": [
+      "policy:a2c9394f803d399a",
+      "carbon_accounting:6c84662e4915dd98",
+      "policy:bb252034001d768e",
+      "esg_sdg:3fedf177e98acebe",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.2775,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g05",
+    "category": "policy",
+    "query": "部分区能否减免处置费或提供补贴？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "处置费减免"
+      }
+    ],
+    "retrieved": [
+      "policy:a2c9394f803d399a",
+      "carbon_accounting:880f24b86b15e967",
+      "carbon_accounting:6c84662e4915dd98",
+      "policy:e5bf83d537170a6c"
+    ],
+    "ms": 0.2015,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 4,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g06",
+    "category": "policy",
+    "query": "政策摘要提示能作为正式申报的合规意见吗？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "不构成正式合规意见"
+      }
+    ],
+    "retrieved": [
+      "policy:e5bf83d537170a6c",
+      "policy:bb252034001d768e",
+      "policy:a2c9394f803d399a",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "esg_sdg:3fedf177e98acebe"
+    ],
+    "ms": 0.2373,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g07",
+    "category": "synonym",
+    "query": "处理拆楼产生的钢筋应送到什么产业链？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "金属回收产业链"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "esg_sdg:e707a151b7874307",
+      "carbon_accounting:880f24b86b15e967",
+      "policy:bb252034001d768e"
+    ],
+    "ms": 0.1719,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.6309297535714575,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g08",
+    "category": "synonym",
+    "query": "废砖头可以铺成道路底层材料吗？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "砖瓦渣：破碎后可用于路基垫层"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:d66dc3a8afbfbaa2",
+      "carbon_accounting:880f24b86b15e967",
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:931bd8b762906883",
+      "esg_sdg:e707a151b7874307"
+    ],
+    "ms": 0.0835,
+    "recall": 0.0,
+    "mrr": 0,
+    "ndcg": 0.0,
+    "citations_correct": 0,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g09",
+    "category": "waste",
+    "query": "废砂浆和抹灰面层分选后有哪些用途？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "分选后可制备再生砂浆"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:ef71a9a78e8d3d3f",
+      "esg_sdg:bf0be83804af168a",
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:eef69f4724c78dc0"
+    ],
+    "ms": 0.0914,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 4,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g10",
+    "category": "waste",
+    "query": "木材包装物能混入无机建筑垃圾吗？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "不与无机固废混料"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:ef71a9a78e8d3d3f",
+      "waste_classification:931bd8b762906883",
+      "policy:bb252034001d768e",
+      "waste_classification:d66dc3a8afbfbaa2",
+      "policy:a2c9394f803d399a"
+    ],
+    "ms": 0.159,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g11",
+    "category": "waste",
+    "query": "拆除混凝土块破碎后可产出哪些骨料？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "可破碎为再生粗骨料"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:d66dc3a8afbfbaa2",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:eef69f4724c78dc0",
+      "carbon_accounting:6c84662e4915dd98"
+    ],
+    "ms": 0.1189,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.6309297535714575,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g12",
+    "category": "waste",
+    "query": "现场分拣是怎么避免有害物混入的？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "按材质初步分离"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "esg_sdg:3fedf177e98acebe",
+      "carbon_accounting:6c84662e4915dd98",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.1028,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 4,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g13",
+    "category": "waste",
+    "query": "破碎筛分按多大粒径划分粗骨料和细骨料？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "粗骨料 >5mm"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:eef69f4724c78dc0",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "waste_classification:d66dc3a8afbfbaa2",
+      "carbon_accounting:6c84662e4915dd98"
+    ],
+    "ms": 0.1023,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g14",
+    "category": "waste",
+    "query": "通过磁选和风选分别去除什么杂质？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "磁选去除金属"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "esg_sdg:e707a151b7874307"
+    ],
+    "ms": 0.1616,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 2,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g15",
+    "category": "waste",
+    "query": "GB/T 25177 与 GB/T 25176 各对应什么骨料？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "GB/T 25177"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "esg_sdg:e707a151b7874307",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "carbon_accounting:6c84662e4915dd98",
+      "carbon_accounting:eef69f4724c78dc0"
+    ],
+    "ms": 0.1474,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g16",
+    "category": "waste",
+    "query": "合格骨料可进入哪些砖或透水材料产线？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "透水材料产线"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "waste_classification:d66dc3a8afbfbaa2",
+      "carbon_accounting:6c84662e4915dd98",
+      "carbon_accounting:eef69f4724c78dc0"
+    ],
+    "ms": 0.1324,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g17",
+    "category": "numeric",
+    "query": "混凝土块制成粗骨料的演示转化率是多少？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "60%-75%"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:d66dc3a8afbfbaa2",
+      "waste_classification:931bd8b762906883",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "esg_sdg:bf0be83804af168a",
+      "carbon_accounting:eef69f4724c78dc0"
+    ],
+    "ms": 0.1262,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g18",
+    "category": "numeric",
+    "query": "用多少吨混凝土废料可以产出一吨再生制品？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "1.3-1.6 吨"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:d66dc3a8afbfbaa2",
+      "waste_classification:931bd8b762906883",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "carbon_accounting:6c84662e4915dd98",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.1762,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g19",
+    "category": "numeric",
+    "query": "砖瓦渣做路基垫层大概能转化多少？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "70%-85%"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:d66dc3a8afbfbaa2",
+      "waste_classification:ef71a9a78e8d3d3f"
+    ],
+    "ms": 0.1584,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 2,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g20",
+    "category": "numeric",
+    "query": "老青砖完好的整料再利用通常占多少比例？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "20%-40%"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:d66dc3a8afbfbaa2",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "esg_sdg:e707a151b7874307",
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.2211,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g21",
+    "category": "carbon",
+    "query": "建筑固废碳核算的核算边界包含哪三个环节？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "材料替代减排"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:6c84662e4915dd98",
+      "carbon_accounting:eef69f4724c78dc0",
+      "esg_sdg:3fedf177e98acebe",
+      "carbon_accounting:880f24b86b15e967",
+      "carbon_accounting:4da9bfd47c78382d"
+    ],
+    "ms": 0.2373,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 2,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g22",
+    "category": "carbon",
+    "query": "就地处理如何减少外运带来的排放？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "本地资源化处理相比外运"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:6c84662e4915dd98",
+      "carbon_accounting:880f24b86b15e967",
+      "esg_sdg:e707a151b7874307",
+      "esg_sdg:4ff5d775847d2aa7",
+      "carbon_accounting:eef69f4724c78dc0"
+    ],
+    "ms": 0.1623,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g23",
+    "category": "carbon",
+    "query": "避免进入填埋或焚烧属于哪种减排？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "末端处置避免减排"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:6c84662e4915dd98",
+      "carbon_accounting:880f24b86b15e967",
+      "waste_classification:931bd8b762906883",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "waste_classification:d66dc3a8afbfbaa2"
+    ],
+    "ms": 0.2408,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g24",
+    "category": "carbon",
+    "query": "IPCC 2006 废弃物章节提供什么填埋甲烷估算参考？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "甲烷排放核算方法"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:880f24b86b15e967",
+      "esg_sdg:4ff5d775847d2aa7",
+      "esg_sdg:e707a151b7874307",
+      "carbon_accounting:6c84662e4915dd98",
+      "carbon_accounting:eef69f4724c78dc0"
+    ],
+    "ms": 0.2429,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g25",
+    "category": "carbon",
+    "query": "替代法怎样计算再生材料替代天然材料的减排？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "天然材料单位碳排放"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:880f24b86b15e967",
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "esg_sdg:e707a151b7874307",
+      "waste_classification:d66dc3a8afbfbaa2"
+    ],
+    "ms": 0.286,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g26",
+    "category": "numeric",
+    "query": "天然骨料开采与运输的参考因子区间？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "0.004-0.006"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:eef69f4724c78dc0",
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "waste_classification:d66dc3a8afbfbaa2",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.2668,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g27",
+    "category": "numeric",
+    "query": "波特兰水泥熟料生产的演示排放因子？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "0.6-0.9"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:eef69f4724c78dc0",
+      "carbon_accounting:6c84662e4915dd98",
+      "carbon_accounting:880f24b86b15e967",
+      "carbon_accounting:4da9bfd47c78382d",
+      "esg_sdg:bf0be83804af168a"
+    ],
+    "ms": 0.2562,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g28",
+    "category": "numeric",
+    "query": "再生骨料破碎筛分能耗的排放因子？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "0.001-0.002"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:eef69f4724c78dc0",
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.2508,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g29",
+    "category": "numeric",
+    "query": "公路运输每吨公里的建筑固废排放系数？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "0.00006-0.0001"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:eef69f4724c78dc0",
+      "carbon_accounting:6c84662e4915dd98",
+      "esg_sdg:e707a151b7874307",
+      "esg_sdg:3fedf177e98acebe",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.2865,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g30",
+    "category": "numeric",
+    "query": "1 tCO2e 平台内可兑换多少绿色积分？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "100 绿色积分"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:4da9bfd47c78382d",
+      "policy:e5bf83d537170a6c",
+      "carbon_accounting:eef69f4724c78dc0",
+      "esg_sdg:bf0be83804af168a",
+      "esg_sdg:3fedf177e98acebe"
+    ],
+    "ms": 0.2084,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g31",
+    "category": "esg",
+    "query": "本地就业和职业健康安全归属 ESG 哪个维度？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "职业健康安全"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:3fedf177e98acebe",
+      "esg_sdg:bf0be83804af168a",
+      "esg_sdg:4ff5d775847d2aa7",
+      "carbon_accounting:6c84662e4915dd98",
+      "esg_sdg:e707a151b7874307"
+    ],
+    "ms": 0.2478,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g32",
+    "category": "esg",
+    "query": "碳身份证和供应链透明度属于哪类治理指标？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "供应链透明度"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:3fedf177e98acebe",
+      "esg_sdg:bf0be83804af168a",
+      "waste_classification:931bd8b762906883"
+    ],
+    "ms": 0.2234,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 3,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g33",
+    "category": "esg",
+    "query": "GRI 306 披露的是哪个专项？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "GRI 306"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:4ff5d775847d2aa7",
+      "esg_sdg:3fedf177e98acebe"
+    ],
+    "ms": 0.1478,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 2,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g34",
+    "category": "esg",
+    "query": "IFRS S2 气候披露涉及排放的哪些范围？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "ISSB / IFRS S2"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:4ff5d775847d2aa7",
+      "esg_sdg:3fedf177e98acebe",
+      "carbon_accounting:880f24b86b15e967",
+      "esg_sdg:e707a151b7874307",
+      "carbon_accounting:6c84662e4915dd98"
+    ],
+    "ms": 0.1641,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g35",
+    "category": "esg",
+    "query": "哪个 SDG 对应可持续城市和社区？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "SDG 11"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:e707a151b7874307",
+      "esg_sdg:3fedf177e98acebe",
+      "esg_sdg:bf0be83804af168a",
+      "esg_sdg:4ff5d775847d2aa7"
+    ],
+    "ms": 0.1408,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 4,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g36",
+    "category": "esg",
+    "query": "负责任消费和生产对应哪个可持续发展目标？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "SDG 12"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:e707a151b7874307",
+      "policy:bb252034001d768e",
+      "esg_sdg:4ff5d775847d2aa7",
+      "carbon_accounting:eef69f4724c78dc0",
+      "esg_sdg:bf0be83804af168a"
+    ],
+    "ms": 0.1363,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g37",
+    "category": "numeric",
+    "query": "ESG 演示评分中环境、社会、治理按什么权重？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "环境40%"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:bf0be83804af168a",
+      "esg_sdg:3fedf177e98acebe",
+      "esg_sdg:4ff5d775847d2aa7",
+      "carbon_accounting:4da9bfd47c78382d",
+      "waste_classification:d66dc3a8afbfbaa2"
+    ],
+    "ms": 0.1307,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g38",
+    "category": "cross",
+    "query": "再生骨料破碎筛分的生产排放因子与加工粒径划分分别如何？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "0.001-0.002"
+      },
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "粗骨料 >5mm"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:eef69f4724c78dc0",
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.1589,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 2,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g39",
+    "category": "cross",
+    "query": "平台积分和政策匹配提示可以作为官方依据吗？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "CCER"
+      },
+      {
+        "doc_id": "policy",
+        "passage_anchor": "不构成正式合规意见"
+      }
+    ],
+    "retrieved": [
+      "policy:e5bf83d537170a6c",
+      "carbon_accounting:4da9bfd47c78382d",
+      "policy:a2c9394f803d399a",
+      "policy:bb252034001d768e",
+      "esg_sdg:bf0be83804af168a"
+    ],
+    "ms": 0.1585,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 2,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g40",
+    "category": "cross",
+    "query": "固废分类中混凝土怎么制骨料？其材料替代减排怎么计算？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "可破碎为再生粗骨料"
+      },
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "天然材料单位碳排放"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:931bd8b762906883",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "waste_classification:d66dc3a8afbfbaa2",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.2285,
+    "recall": 1.0,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.5437713091520254,
+    "citations_correct": 2,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g41",
+    "category": "cross",
+    "query": "双碳的目标年份，以及碳减排行动对应的 SDG 是哪个？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "2030 年前碳达峰"
+      },
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "SDG 13"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:e707a151b7874307",
+      "esg_sdg:bf0be83804af168a",
+      "esg_sdg:3fedf177e98acebe",
+      "policy:bb252034001d768e",
+      "esg_sdg:4ff5d775847d2aa7"
+    ],
+    "ms": 0.2187,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.8772153153380493,
+    "citations_correct": 2,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g42",
+    "category": "cross",
+    "query": "哪些 ESG 维度涉及可追溯性？本地资源化如何减少运输排放？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "供应链透明度"
+      },
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "本地资源化处理相比外运"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:3fedf177e98acebe",
+      "carbon_accounting:6c84662e4915dd98",
+      "esg_sdg:bf0be83804af168a",
+      "esg_sdg:e707a151b7874307",
+      "esg_sdg:4ff5d775847d2aa7"
+    ],
+    "ms": 0.3071,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 2,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g43",
+    "category": "no_answer",
+    "query": "月球背面的平均地表温度是多少？",
+    "expected": [],
+    "retrieved": [],
+    "ms": 0.0857,
+    "recall": null,
+    "mrr": null,
+    "ndcg": null,
+    "citations_correct": 0,
+    "citation_count": 0,
+    "abstained": true
+  },
+  {
+    "mode": "bm25",
+    "id": "g44",
+    "category": "no_answer",
+    "query": "如何烤一份巧克力曲奇？",
+    "expected": [],
+    "retrieved": [],
+    "ms": 0.0749,
+    "recall": null,
+    "mrr": null,
+    "ndcg": null,
+    "citations_correct": 0,
+    "citation_count": 0,
+    "abstained": true
+  },
+  {
+    "mode": "bm25",
+    "id": "g45",
+    "category": "no_answer",
+    "query": "上海各区本月补贴申请截止日是哪天？",
+    "expected": [],
+    "retrieved": [
+      "policy:e5bf83d537170a6c",
+      "policy:a2c9394f803d399a",
+      "policy:bb252034001d768e"
+    ],
+    "ms": 0.124,
+    "recall": null,
+    "mrr": null,
+    "ndcg": null,
+    "citations_correct": 0,
+    "citation_count": 3,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g46",
+    "category": "no_answer",
+    "query": "2026 年杨浦某项目的官方核证减排证书编号是什么？",
+    "expected": [],
+    "retrieved": [
+      "carbon_accounting:4da9bfd47c78382d",
+      "carbon_accounting:6c84662e4915dd98",
+      "esg_sdg:3fedf177e98acebe",
+      "policy:e5bf83d537170a6c",
+      "esg_sdg:e707a151b7874307"
+    ],
+    "ms": 0.2199,
+    "recall": null,
+    "mrr": null,
+    "ndcg": null,
+    "citations_correct": 0,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g47",
+    "category": "no_answer",
+    "query": "GB/T 25177 最新版每项检测的精确限值是多少？",
+    "expected": [],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "waste_classification:d66dc3a8afbfbaa2",
+      "policy:a2c9394f803d399a",
+      "policy:e5bf83d537170a6c",
+      "carbon_accounting:eef69f4724c78dc0"
+    ],
+    "ms": 0.1826,
+    "recall": null,
+    "mrr": null,
+    "ndcg": null,
+    "citations_correct": 0,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "bm25",
+    "id": "g48",
+    "category": "no_answer",
+    "query": "建筑固废核算的最新官方上海电网排放因子是多少？",
+    "expected": [],
+    "retrieved": [
+      "carbon_accounting:eef69f4724c78dc0",
+      "policy:e5bf83d537170a6c",
+      "carbon_accounting:6c84662e4915dd98",
+      "carbon_accounting:4da9bfd47c78382d",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.2564,
+    "recall": null,
+    "mrr": null,
+    "ndcg": null,
+    "citations_correct": 0,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g01",
+    "category": "policy",
+    "query": "双碳目标提出的两个时间节点是什么？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "2030 年前碳达峰"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:4da9bfd47c78382d",
+      "policy:bb252034001d768e"
+    ],
+    "ms": 0.5727,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.6309297535714575,
+    "citations_correct": 1,
+    "citation_count": 2,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g02",
+    "category": "policy",
+    "query": "十四五期间哪个循环经济规划点名建筑垃圾资源化？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "十四五"
+      }
+    ],
+    "retrieved": [
+      "policy:bb252034001d768e",
+      "policy:a2c9394f803d399a",
+      "esg_sdg:3fedf177e98acebe",
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:931bd8b762906883"
+    ],
+    "ms": 0.3899,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g03",
+    "category": "policy",
+    "query": "上海政府投资项目采购再生产品有什么方向？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "优先采购"
+      }
+    ],
+    "retrieved": [
+      "policy:a2c9394f803d399a",
+      "waste_classification:931bd8b762906883",
+      "waste_classification:d66dc3a8afbfbaa2",
+      "carbon_accounting:4da9bfd47c78382d",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.3365,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g04",
+    "category": "policy",
+    "query": "区级怎么布局建筑渣土资源化处理基地？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "区级设立"
+      }
+    ],
+    "retrieved": [
+      "policy:bb252034001d768e",
+      "esg_sdg:bf0be83804af168a",
+      "esg_sdg:3fedf177e98acebe",
+      "policy:a2c9394f803d399a",
+      "carbon_accounting:6c84662e4915dd98"
+    ],
+    "ms": 0.3199,
+    "recall": 1.0,
+    "mrr": 0.25,
+    "ndcg": 0.43067655807339306,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g05",
+    "category": "policy",
+    "query": "部分区能否减免处置费或提供补贴？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "处置费减免"
+      }
+    ],
+    "retrieved": [
+      "policy:a2c9394f803d399a",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.2776,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 2,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g06",
+    "category": "policy",
+    "query": "政策摘要提示能作为正式申报的合规意见吗？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "不构成正式合规意见"
+      }
+    ],
+    "retrieved": [
+      "policy:e5bf83d537170a6c",
+      "policy:bb252034001d768e",
+      "esg_sdg:3fedf177e98acebe",
+      "policy:a2c9394f803d399a"
+    ],
+    "ms": 0.3485,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 4,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g07",
+    "category": "synonym",
+    "query": "处理拆楼产生的钢筋应送到什么产业链？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "金属回收产业链"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:ef71a9a78e8d3d3f",
+      "esg_sdg:4ff5d775847d2aa7",
+      "waste_classification:d66dc3a8afbfbaa2",
+      "policy:e5bf83d537170a6c",
+      "esg_sdg:e707a151b7874307"
+    ],
+    "ms": 0.2984,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g08",
+    "category": "synonym",
+    "query": "废砖头可以铺成道路底层材料吗？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "砖瓦渣：破碎后可用于路基垫层"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:931bd8b762906883"
+    ],
+    "ms": 0.2645,
+    "recall": 0.0,
+    "mrr": 0,
+    "ndcg": 0.0,
+    "citations_correct": 0,
+    "citation_count": 1,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g09",
+    "category": "waste",
+    "query": "废砂浆和抹灰面层分选后有哪些用途？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "分选后可制备再生砂浆"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:ef71a9a78e8d3d3f",
+      "esg_sdg:4ff5d775847d2aa7"
+    ],
+    "ms": 0.273,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 2,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g10",
+    "category": "waste",
+    "query": "木材包装物能混入无机建筑垃圾吗？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "不与无机固废混料"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:ef71a9a78e8d3d3f",
+      "policy:bb252034001d768e",
+      "waste_classification:931bd8b762906883"
+    ],
+    "ms": 0.2788,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 3,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g11",
+    "category": "waste",
+    "query": "拆除混凝土块破碎后可产出哪些骨料？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "可破碎为再生粗骨料"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:d66dc3a8afbfbaa2",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:6c84662e4915dd98"
+    ],
+    "ms": 0.3914,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.6309297535714575,
+    "citations_correct": 1,
+    "citation_count": 4,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g12",
+    "category": "waste",
+    "query": "现场分拣是怎么避免有害物混入的？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "按材质初步分离"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:931bd8b762906883"
+    ],
+    "ms": 0.2673,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 1,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g13",
+    "category": "waste",
+    "query": "破碎筛分按多大粒径划分粗骨料和细骨料？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "粗骨料 >5mm"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "waste_classification:ef71a9a78e8d3d3f"
+    ],
+    "ms": 0.2862,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 2,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g14",
+    "category": "waste",
+    "query": "通过磁选和风选分别去除什么杂质？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "磁选去除金属"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:3fedf177e98acebe"
+    ],
+    "ms": 0.2542,
+    "recall": 0.0,
+    "mrr": 0,
+    "ndcg": 0.0,
+    "citations_correct": 0,
+    "citation_count": 1,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g15",
+    "category": "waste",
+    "query": "GB/T 25177 与 GB/T 25176 各对应什么骨料？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "GB/T 25177"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:4da9bfd47c78382d"
+    ],
+    "ms": 0.3953,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 2,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g16",
+    "category": "waste",
+    "query": "合格骨料可进入哪些砖或透水材料产线？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "透水材料产线"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:d66dc3a8afbfbaa2",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.4073,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 4,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g17",
+    "category": "numeric",
+    "query": "混凝土块制成粗骨料的演示转化率是多少？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "60%-75%"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:d66dc3a8afbfbaa2",
+      "waste_classification:931bd8b762906883",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "carbon_accounting:eef69f4724c78dc0"
+    ],
+    "ms": 0.3097,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 4,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g18",
+    "category": "numeric",
+    "query": "用多少吨混凝土废料可以产出一吨再生制品？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "1.3-1.6 吨"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:d66dc3a8afbfbaa2",
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.3163,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g19",
+    "category": "numeric",
+    "query": "砖瓦渣做路基垫层大概能转化多少？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "70%-85%"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:d66dc3a8afbfbaa2",
+      "waste_classification:ef71a9a78e8d3d3f"
+    ],
+    "ms": 0.262,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 2,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g20",
+    "category": "numeric",
+    "query": "老青砖完好的整料再利用通常占多少比例？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "20%-40%"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:d66dc3a8afbfbaa2",
+      "policy:bb252034001d768e",
+      "policy:a2c9394f803d399a"
+    ],
+    "ms": 0.2875,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 3,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g21",
+    "category": "carbon",
+    "query": "建筑固废碳核算的核算边界包含哪三个环节？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "材料替代减排"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:6c84662e4915dd98",
+      "policy:bb252034001d768e"
+    ],
+    "ms": 0.3614,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 2,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g22",
+    "category": "carbon",
+    "query": "就地处理如何减少外运带来的排放？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "本地资源化处理相比外运"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:4ff5d775847d2aa7"
+    ],
+    "ms": 0.2699,
+    "recall": 0.0,
+    "mrr": 0,
+    "ndcg": 0.0,
+    "citations_correct": 0,
+    "citation_count": 1,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g23",
+    "category": "carbon",
+    "query": "避免进入填埋或焚烧属于哪种减排？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "末端处置避免减排"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:6c84662e4915dd98",
+      "carbon_accounting:880f24b86b15e967",
+      "esg_sdg:bf0be83804af168a"
+    ],
+    "ms": 0.2757,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 3,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g24",
+    "category": "carbon",
+    "query": "IPCC 2006 废弃物章节提供什么填埋甲烷估算参考？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "甲烷排放核算方法"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:880f24b86b15e967",
+      "carbon_accounting:eef69f4724c78dc0",
+      "esg_sdg:4ff5d775847d2aa7",
+      "policy:bb252034001d768e",
+      "carbon_accounting:4da9bfd47c78382d"
+    ],
+    "ms": 0.4212,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g25",
+    "category": "carbon",
+    "query": "替代法怎样计算再生材料替代天然材料的减排？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "天然材料单位碳排放"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:880f24b86b15e967",
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:d66dc3a8afbfbaa2",
+      "waste_classification:931bd8b762906883",
+      "waste_classification:ef71a9a78e8d3d3f"
+    ],
+    "ms": 0.492,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g26",
+    "category": "numeric",
+    "query": "天然骨料开采与运输的参考因子区间？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "0.004-0.006"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:eef69f4724c78dc0",
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:931bd8b762906883"
+    ],
+    "ms": 0.3188,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 3,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g27",
+    "category": "numeric",
+    "query": "波特兰水泥熟料生产的演示排放因子？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "0.6-0.9"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:eef69f4724c78dc0",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "carbon_accounting:6c84662e4915dd98"
+    ],
+    "ms": 0.2942,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 3,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g28",
+    "category": "numeric",
+    "query": "再生骨料破碎筛分能耗的排放因子？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "0.001-0.002"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:6c84662e4915dd98",
+      "carbon_accounting:eef69f4724c78dc0",
+      "waste_classification:ef71a9a78e8d3d3f"
+    ],
+    "ms": 0.2843,
+    "recall": 1.0,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.5,
+    "citations_correct": 1,
+    "citation_count": 4,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g29",
+    "category": "numeric",
+    "query": "公路运输每吨公里的建筑固废排放系数？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "0.00006-0.0001"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:eef69f4724c78dc0",
+      "carbon_accounting:6c84662e4915dd98",
+      "esg_sdg:e707a151b7874307",
+      "carbon_accounting:880f24b86b15e967",
+      "esg_sdg:4ff5d775847d2aa7"
+    ],
+    "ms": 0.2925,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g30",
+    "category": "numeric",
+    "query": "1 tCO2e 平台内可兑换多少绿色积分？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "100 绿色积分"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:4da9bfd47c78382d",
+      "carbon_accounting:eef69f4724c78dc0",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "esg_sdg:4ff5d775847d2aa7",
+      "esg_sdg:3fedf177e98acebe"
+    ],
+    "ms": 0.3779,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g31",
+    "category": "esg",
+    "query": "本地就业和职业健康安全归属 ESG 哪个维度？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "职业健康安全"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:3fedf177e98acebe",
+      "esg_sdg:bf0be83804af168a",
+      "esg_sdg:4ff5d775847d2aa7",
+      "esg_sdg:e707a151b7874307"
+    ],
+    "ms": 0.384,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 4,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g32",
+    "category": "esg",
+    "query": "碳身份证和供应链透明度属于哪类治理指标？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "供应链透明度"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:3fedf177e98acebe"
+    ],
+    "ms": 0.308,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 1,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g33",
+    "category": "esg",
+    "query": "GRI 306 披露的是哪个专项？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "GRI 306"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:4ff5d775847d2aa7",
+      "carbon_accounting:eef69f4724c78dc0"
+    ],
+    "ms": 0.3082,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 2,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g34",
+    "category": "esg",
+    "query": "IFRS S2 气候披露涉及排放的哪些范围？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "ISSB / IFRS S2"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:4ff5d775847d2aa7",
+      "esg_sdg:e707a151b7874307"
+    ],
+    "ms": 0.3154,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 2,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g35",
+    "category": "esg",
+    "query": "哪个 SDG 对应可持续城市和社区？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "SDG 11"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:e707a151b7874307",
+      "esg_sdg:bf0be83804af168a",
+      "esg_sdg:4ff5d775847d2aa7",
+      "esg_sdg:3fedf177e98acebe",
+      "carbon_accounting:6c84662e4915dd98"
+    ],
+    "ms": 0.3301,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g36",
+    "category": "esg",
+    "query": "负责任消费和生产对应哪个可持续发展目标？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "SDG 12"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:e707a151b7874307"
+    ],
+    "ms": 0.2951,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 1,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g37",
+    "category": "numeric",
+    "query": "ESG 演示评分中环境、社会、治理按什么权重？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "环境40%"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:bf0be83804af168a",
+      "esg_sdg:3fedf177e98acebe",
+      "esg_sdg:4ff5d775847d2aa7",
+      "carbon_accounting:4da9bfd47c78382d",
+      "esg_sdg:e707a151b7874307"
+    ],
+    "ms": 0.325,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g38",
+    "category": "cross",
+    "query": "再生骨料破碎筛分的生产排放因子与加工粒径划分分别如何？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "0.001-0.002"
+      },
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "粗骨料 >5mm"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "carbon_accounting:eef69f4724c78dc0"
+    ],
+    "ms": 0.4013,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.8772153153380493,
+    "citations_correct": 2,
+    "citation_count": 4,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g39",
+    "category": "cross",
+    "query": "平台积分和政策匹配提示可以作为官方依据吗？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "CCER"
+      },
+      {
+        "doc_id": "policy",
+        "passage_anchor": "不构成正式合规意见"
+      }
+    ],
+    "retrieved": [
+      "policy:e5bf83d537170a6c",
+      "policy:a2c9394f803d399a",
+      "carbon_accounting:4da9bfd47c78382d",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "esg_sdg:bf0be83804af168a"
+    ],
+    "ms": 0.3255,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.9197207891481876,
+    "citations_correct": 2,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g40",
+    "category": "cross",
+    "query": "固废分类中混凝土怎么制骨料？其材料替代减排怎么计算？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "可破碎为再生粗骨料"
+      },
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "天然材料单位碳排放"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:880f24b86b15e967",
+      "waste_classification:d66dc3a8afbfbaa2",
+      "waste_classification:ef71a9a78e8d3d3f"
+    ],
+    "ms": 0.431,
+    "recall": 1.0,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.5437713091520254,
+    "citations_correct": 2,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g41",
+    "category": "cross",
+    "query": "双碳的目标年份，以及碳减排行动对应的 SDG 是哪个？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "2030 年前碳达峰"
+      },
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "SDG 13"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:e707a151b7874307",
+      "carbon_accounting:6c84662e4915dd98",
+      "esg_sdg:4ff5d775847d2aa7",
+      "esg_sdg:3fedf177e98acebe",
+      "esg_sdg:bf0be83804af168a"
+    ],
+    "ms": 0.3856,
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g42",
+    "category": "cross",
+    "query": "哪些 ESG 维度涉及可追溯性？本地资源化如何减少运输排放？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "供应链透明度"
+      },
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "本地资源化处理相比外运"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:3fedf177e98acebe",
+      "esg_sdg:bf0be83804af168a",
+      "carbon_accounting:6c84662e4915dd98",
+      "esg_sdg:e707a151b7874307",
+      "esg_sdg:4ff5d775847d2aa7"
+    ],
+    "ms": 0.4232,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 0.9197207891481876,
+    "citations_correct": 2,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g43",
+    "category": "no_answer",
+    "query": "月球背面的平均地表温度是多少？",
+    "expected": [],
+    "retrieved": [],
+    "ms": 0.2557,
+    "recall": null,
+    "mrr": null,
+    "ndcg": null,
+    "citations_correct": 0,
+    "citation_count": 0,
+    "abstained": true
+  },
+  {
+    "mode": "dense",
+    "id": "g44",
+    "category": "no_answer",
+    "query": "如何烤一份巧克力曲奇？",
+    "expected": [],
+    "retrieved": [
+      "waste_classification:931bd8b762906883"
+    ],
+    "ms": 0.1984,
+    "recall": null,
+    "mrr": null,
+    "ndcg": null,
+    "citations_correct": 0,
+    "citation_count": 1,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g45",
+    "category": "no_answer",
+    "query": "上海各区本月补贴申请截止日是哪天？",
+    "expected": [],
+    "retrieved": [
+      "waste_classification:ef71a9a78e8d3d3f"
+    ],
+    "ms": 0.4744,
+    "recall": null,
+    "mrr": null,
+    "ndcg": null,
+    "citations_correct": 0,
+    "citation_count": 1,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g46",
+    "category": "no_answer",
+    "query": "2026 年杨浦某项目的官方核证减排证书编号是什么？",
+    "expected": [],
+    "retrieved": [
+      "carbon_accounting:4da9bfd47c78382d",
+      "carbon_accounting:eef69f4724c78dc0",
+      "esg_sdg:4ff5d775847d2aa7",
+      "carbon_accounting:6c84662e4915dd98",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.224,
+    "recall": null,
+    "mrr": null,
+    "ndcg": null,
+    "citations_correct": 0,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g47",
+    "category": "no_answer",
+    "query": "GB/T 25177 最新版每项检测的精确限值是多少？",
+    "expected": [],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "policy:a2c9394f803d399a",
+      "policy:bb252034001d768e",
+      "policy:e5bf83d537170a6c",
+      "carbon_accounting:4da9bfd47c78382d"
+    ],
+    "ms": 0.1953,
+    "recall": null,
+    "mrr": null,
+    "ndcg": null,
+    "citations_correct": 0,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "dense",
+    "id": "g48",
+    "category": "no_answer",
+    "query": "建筑固废核算的最新官方上海电网排放因子是多少？",
+    "expected": [],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:6c84662e4915dd98",
+      "policy:e5bf83d537170a6c"
+    ],
+    "ms": 0.1667,
+    "recall": null,
+    "mrr": null,
+    "ndcg": null,
+    "citations_correct": 0,
+    "citation_count": 3,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g01",
+    "category": "policy",
+    "query": "双碳目标提出的两个时间节点是什么？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "2030 年前碳达峰"
+      }
+    ],
+    "retrieved": [
+      "policy:bb252034001d768e",
+      "carbon_accounting:4da9bfd47c78382d",
+      "policy:e5bf83d537170a6c",
+      "esg_sdg:e707a151b7874307",
+      "esg_sdg:bf0be83804af168a"
+    ],
+    "ms": 0.2707,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g02",
+    "category": "policy",
+    "query": "十四五期间哪个循环经济规划点名建筑垃圾资源化？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "十四五"
+      }
+    ],
+    "retrieved": [
+      "policy:bb252034001d768e",
+      "policy:a2c9394f803d399a",
+      "esg_sdg:3fedf177e98acebe",
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:6c84662e4915dd98"
+    ],
+    "ms": 0.5935,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g03",
+    "category": "policy",
+    "query": "上海政府投资项目采购再生产品有什么方向？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "优先采购"
+      }
+    ],
+    "retrieved": [
+      "policy:a2c9394f803d399a",
+      "policy:e5bf83d537170a6c",
+      "waste_classification:931bd8b762906883",
+      "waste_classification:d66dc3a8afbfbaa2",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.6416,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g04",
+    "category": "policy",
+    "query": "区级怎么布局建筑渣土资源化处理基地？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "区级设立"
+      }
+    ],
+    "retrieved": [
+      "policy:bb252034001d768e",
+      "policy:a2c9394f803d399a",
+      "carbon_accounting:6c84662e4915dd98",
+      "esg_sdg:3fedf177e98acebe",
+      "esg_sdg:bf0be83804af168a"
+    ],
+    "ms": 0.6591,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.6309297535714575,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g05",
+    "category": "policy",
+    "query": "部分区能否减免处置费或提供补贴？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "处置费减免"
+      }
+    ],
+    "retrieved": [
+      "policy:a2c9394f803d399a",
+      "carbon_accounting:880f24b86b15e967",
+      "carbon_accounting:6c84662e4915dd98",
+      "policy:e5bf83d537170a6c"
+    ],
+    "ms": 0.5156,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 4,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g06",
+    "category": "policy",
+    "query": "政策摘要提示能作为正式申报的合规意见吗？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "不构成正式合规意见"
+      }
+    ],
+    "retrieved": [
+      "policy:e5bf83d537170a6c",
+      "policy:bb252034001d768e",
+      "policy:a2c9394f803d399a",
+      "esg_sdg:3fedf177e98acebe",
+      "waste_classification:ef71a9a78e8d3d3f"
+    ],
+    "ms": 0.5674,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g07",
+    "category": "synonym",
+    "query": "处理拆楼产生的钢筋应送到什么产业链？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "金属回收产业链"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:ef71a9a78e8d3d3f",
+      "esg_sdg:e707a151b7874307",
+      "carbon_accounting:6c84662e4915dd98",
+      "esg_sdg:4ff5d775847d2aa7",
+      "waste_classification:d66dc3a8afbfbaa2"
+    ],
+    "ms": 0.5803,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g08",
+    "category": "synonym",
+    "query": "废砖头可以铺成道路底层材料吗？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "砖瓦渣：破碎后可用于路基垫层"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "waste_classification:d66dc3a8afbfbaa2",
+      "carbon_accounting:880f24b86b15e967",
+      "carbon_accounting:6c84662e4915dd98",
+      "esg_sdg:e707a151b7874307"
+    ],
+    "ms": 0.4162,
+    "recall": 0.0,
+    "mrr": 0,
+    "ndcg": 0.0,
+    "citations_correct": 0,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g09",
+    "category": "waste",
+    "query": "废砂浆和抹灰面层分选后有哪些用途？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "分选后可制备再生砂浆"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:ef71a9a78e8d3d3f",
+      "esg_sdg:4ff5d775847d2aa7",
+      "esg_sdg:bf0be83804af168a",
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:eef69f4724c78dc0"
+    ],
+    "ms": 0.4681,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g10",
+    "category": "waste",
+    "query": "木材包装物能混入无机建筑垃圾吗？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "不与无机固废混料"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:ef71a9a78e8d3d3f",
+      "policy:bb252034001d768e",
+      "waste_classification:931bd8b762906883",
+      "waste_classification:d66dc3a8afbfbaa2",
+      "policy:a2c9394f803d399a"
+    ],
+    "ms": 0.5806,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g11",
+    "category": "waste",
+    "query": "拆除混凝土块破碎后可产出哪些骨料？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "可破碎为再生粗骨料"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:d66dc3a8afbfbaa2",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:6c84662e4915dd98",
+      "carbon_accounting:eef69f4724c78dc0"
+    ],
+    "ms": 0.5357,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.6309297535714575,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g12",
+    "category": "waste",
+    "query": "现场分拣是怎么避免有害物混入的？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "按材质初步分离"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "esg_sdg:3fedf177e98acebe",
+      "carbon_accounting:6c84662e4915dd98",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.4822,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 4,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g13",
+    "category": "waste",
+    "query": "破碎筛分按多大粒径划分粗骨料和细骨料？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "粗骨料 >5mm"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "carbon_accounting:eef69f4724c78dc0",
+      "waste_classification:d66dc3a8afbfbaa2",
+      "carbon_accounting:6c84662e4915dd98"
+    ],
+    "ms": 0.5183,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g14",
+    "category": "waste",
+    "query": "通过磁选和风选分别去除什么杂质？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "磁选去除金属"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:3fedf177e98acebe",
+      "waste_classification:931bd8b762906883",
+      "esg_sdg:e707a151b7874307"
+    ],
+    "ms": 0.4725,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.6309297535714575,
+    "citations_correct": 1,
+    "citation_count": 3,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g15",
+    "category": "waste",
+    "query": "GB/T 25177 与 GB/T 25176 各对应什么骨料？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "GB/T 25177"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:4da9bfd47c78382d",
+      "esg_sdg:e707a151b7874307",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "carbon_accounting:6c84662e4915dd98"
+    ],
+    "ms": 0.6455,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g16",
+    "category": "waste",
+    "query": "合格骨料可进入哪些砖或透水材料产线？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "透水材料产线"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:d66dc3a8afbfbaa2",
+      "carbon_accounting:880f24b86b15e967",
+      "waste_classification:ef71a9a78e8d3d3f"
+    ],
+    "ms": 0.5555,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g17",
+    "category": "numeric",
+    "query": "混凝土块制成粗骨料的演示转化率是多少？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "60%-75%"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:d66dc3a8afbfbaa2",
+      "waste_classification:931bd8b762906883",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "carbon_accounting:eef69f4724c78dc0",
+      "esg_sdg:bf0be83804af168a"
+    ],
+    "ms": 0.6169,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g18",
+    "category": "numeric",
+    "query": "用多少吨混凝土废料可以产出一吨再生制品？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "1.3-1.6 吨"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:d66dc3a8afbfbaa2",
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.5537,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g19",
+    "category": "numeric",
+    "query": "砖瓦渣做路基垫层大概能转化多少？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "70%-85%"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:d66dc3a8afbfbaa2",
+      "waste_classification:ef71a9a78e8d3d3f"
+    ],
+    "ms": 0.4505,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 2,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g20",
+    "category": "numeric",
+    "query": "老青砖完好的整料再利用通常占多少比例？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "20%-40%"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:d66dc3a8afbfbaa2",
+      "policy:bb252034001d768e",
+      "policy:a2c9394f803d399a",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "esg_sdg:e707a151b7874307"
+    ],
+    "ms": 0.5932,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g21",
+    "category": "carbon",
+    "query": "建筑固废碳核算的核算边界包含哪三个环节？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "材料替代减排"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:6c84662e4915dd98",
+      "policy:bb252034001d768e",
+      "carbon_accounting:eef69f4724c78dc0",
+      "esg_sdg:3fedf177e98acebe",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.5874,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 2,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g22",
+    "category": "carbon",
+    "query": "就地处理如何减少外运带来的排放？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "本地资源化处理相比外运"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:4ff5d775847d2aa7",
+      "carbon_accounting:6c84662e4915dd98",
+      "carbon_accounting:880f24b86b15e967",
+      "esg_sdg:e707a151b7874307",
+      "carbon_accounting:eef69f4724c78dc0"
+    ],
+    "ms": 0.4689,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.6309297535714575,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g23",
+    "category": "carbon",
+    "query": "避免进入填埋或焚烧属于哪种减排？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "末端处置避免减排"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:6c84662e4915dd98",
+      "carbon_accounting:880f24b86b15e967",
+      "esg_sdg:bf0be83804af168a",
+      "waste_classification:931bd8b762906883",
+      "waste_classification:ef71a9a78e8d3d3f"
+    ],
+    "ms": 0.5861,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g24",
+    "category": "carbon",
+    "query": "IPCC 2006 废弃物章节提供什么填埋甲烷估算参考？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "甲烷排放核算方法"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:880f24b86b15e967",
+      "esg_sdg:4ff5d775847d2aa7",
+      "carbon_accounting:eef69f4724c78dc0",
+      "carbon_accounting:6c84662e4915dd98",
+      "carbon_accounting:4da9bfd47c78382d"
+    ],
+    "ms": 0.779,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g25",
+    "category": "carbon",
+    "query": "替代法怎样计算再生材料替代天然材料的减排？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "天然材料单位碳排放"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:880f24b86b15e967",
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "waste_classification:d66dc3a8afbfbaa2",
+      "waste_classification:931bd8b762906883"
+    ],
+    "ms": 0.7144,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g26",
+    "category": "numeric",
+    "query": "天然骨料开采与运输的参考因子区间？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "0.004-0.006"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:eef69f4724c78dc0",
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:931bd8b762906883",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "waste_classification:d66dc3a8afbfbaa2"
+    ],
+    "ms": 0.789,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g27",
+    "category": "numeric",
+    "query": "波特兰水泥熟料生产的演示排放因子？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "0.6-0.9"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:eef69f4724c78dc0",
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "carbon_accounting:880f24b86b15e967",
+      "carbon_accounting:4da9bfd47c78382d"
+    ],
+    "ms": 0.6555,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g28",
+    "category": "numeric",
+    "query": "再生骨料破碎筛分能耗的排放因子？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "0.001-0.002"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:eef69f4724c78dc0",
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.6755,
+    "recall": 1.0,
+    "mrr": 0.5,
+    "ndcg": 0.6309297535714575,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g29",
+    "category": "numeric",
+    "query": "公路运输每吨公里的建筑固废排放系数？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "0.00006-0.0001"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:eef69f4724c78dc0",
+      "carbon_accounting:6c84662e4915dd98",
+      "esg_sdg:e707a151b7874307",
+      "carbon_accounting:880f24b86b15e967",
+      "esg_sdg:4ff5d775847d2aa7"
+    ],
+    "ms": 0.632,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g30",
+    "category": "numeric",
+    "query": "1 tCO2e 平台内可兑换多少绿色积分？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "100 绿色积分"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:4da9bfd47c78382d",
+      "carbon_accounting:eef69f4724c78dc0",
+      "esg_sdg:3fedf177e98acebe",
+      "policy:e5bf83d537170a6c",
+      "waste_classification:ef71a9a78e8d3d3f"
+    ],
+    "ms": 0.6501,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g31",
+    "category": "esg",
+    "query": "本地就业和职业健康安全归属 ESG 哪个维度？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "职业健康安全"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:3fedf177e98acebe",
+      "esg_sdg:bf0be83804af168a",
+      "esg_sdg:4ff5d775847d2aa7",
+      "esg_sdg:e707a151b7874307",
+      "carbon_accounting:6c84662e4915dd98"
+    ],
+    "ms": 0.7898,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g32",
+    "category": "esg",
+    "query": "碳身份证和供应链透明度属于哪类治理指标？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "供应链透明度"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:3fedf177e98acebe",
+      "esg_sdg:bf0be83804af168a",
+      "waste_classification:931bd8b762906883"
+    ],
+    "ms": 0.6295,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 3,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g33",
+    "category": "esg",
+    "query": "GRI 306 披露的是哪个专项？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "GRI 306"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:4ff5d775847d2aa7",
+      "carbon_accounting:eef69f4724c78dc0",
+      "esg_sdg:3fedf177e98acebe"
+    ],
+    "ms": 0.508,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 3,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g34",
+    "category": "esg",
+    "query": "IFRS S2 气候披露涉及排放的哪些范围？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "ISSB / IFRS S2"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:4ff5d775847d2aa7",
+      "esg_sdg:e707a151b7874307",
+      "esg_sdg:3fedf177e98acebe",
+      "carbon_accounting:880f24b86b15e967",
+      "carbon_accounting:6c84662e4915dd98"
+    ],
+    "ms": 0.6956,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g35",
+    "category": "esg",
+    "query": "哪个 SDG 对应可持续城市和社区？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "SDG 11"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:e707a151b7874307",
+      "esg_sdg:bf0be83804af168a",
+      "esg_sdg:3fedf177e98acebe",
+      "esg_sdg:4ff5d775847d2aa7",
+      "carbon_accounting:6c84662e4915dd98"
+    ],
+    "ms": 0.5632,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g36",
+    "category": "esg",
+    "query": "负责任消费和生产对应哪个可持续发展目标？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "SDG 12"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:e707a151b7874307",
+      "policy:bb252034001d768e",
+      "esg_sdg:4ff5d775847d2aa7",
+      "carbon_accounting:eef69f4724c78dc0",
+      "esg_sdg:bf0be83804af168a"
+    ],
+    "ms": 0.5976,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g37",
+    "category": "numeric",
+    "query": "ESG 演示评分中环境、社会、治理按什么权重？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "环境40%"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:bf0be83804af168a",
+      "esg_sdg:3fedf177e98acebe",
+      "esg_sdg:4ff5d775847d2aa7",
+      "carbon_accounting:4da9bfd47c78382d",
+      "esg_sdg:e707a151b7874307"
+    ],
+    "ms": 0.6358,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g38",
+    "category": "cross",
+    "query": "再生骨料破碎筛分的生产排放因子与加工粒径划分分别如何？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "0.001-0.002"
+      },
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "粗骨料 >5mm"
+      }
+    ],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:eef69f4724c78dc0",
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "carbon_accounting:880f24b86b15e967"
+    ],
+    "ms": 0.7121,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 2,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g39",
+    "category": "cross",
+    "query": "平台积分和政策匹配提示可以作为官方依据吗？",
+    "expected": [
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "CCER"
+      },
+      {
+        "doc_id": "policy",
+        "passage_anchor": "不构成正式合规意见"
+      }
+    ],
+    "retrieved": [
+      "policy:e5bf83d537170a6c",
+      "carbon_accounting:4da9bfd47c78382d",
+      "policy:a2c9394f803d399a",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "esg_sdg:bf0be83804af168a"
+    ],
+    "ms": 0.7039,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 2,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g40",
+    "category": "cross",
+    "query": "固废分类中混凝土怎么制骨料？其材料替代减排怎么计算？",
+    "expected": [
+      {
+        "doc_id": "waste_classification",
+        "passage_anchor": "可破碎为再生粗骨料"
+      },
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "天然材料单位碳排放"
+      }
+    ],
+    "retrieved": [
+      "carbon_accounting:6c84662e4915dd98",
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:880f24b86b15e967",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "waste_classification:d66dc3a8afbfbaa2"
+    ],
+    "ms": 0.6771,
+    "recall": 1.0,
+    "mrr": 0.3333333333333333,
+    "ndcg": 0.5706417189553201,
+    "citations_correct": 2,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g41",
+    "category": "cross",
+    "query": "双碳的目标年份，以及碳减排行动对应的 SDG 是哪个？",
+    "expected": [
+      {
+        "doc_id": "policy",
+        "passage_anchor": "2030 年前碳达峰"
+      },
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "SDG 13"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:e707a151b7874307",
+      "esg_sdg:bf0be83804af168a",
+      "esg_sdg:3fedf177e98acebe",
+      "carbon_accounting:6c84662e4915dd98",
+      "esg_sdg:4ff5d775847d2aa7"
+    ],
+    "ms": 0.6574,
+    "recall": 0.5,
+    "mrr": 1.0,
+    "ndcg": 0.6131471927654584,
+    "citations_correct": 1,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g42",
+    "category": "cross",
+    "query": "哪些 ESG 维度涉及可追溯性？本地资源化如何减少运输排放？",
+    "expected": [
+      {
+        "doc_id": "esg_sdg",
+        "passage_anchor": "供应链透明度"
+      },
+      {
+        "doc_id": "carbon_accounting",
+        "passage_anchor": "本地资源化处理相比外运"
+      }
+    ],
+    "retrieved": [
+      "esg_sdg:3fedf177e98acebe",
+      "carbon_accounting:6c84662e4915dd98",
+      "esg_sdg:bf0be83804af168a",
+      "esg_sdg:e707a151b7874307",
+      "esg_sdg:4ff5d775847d2aa7"
+    ],
+    "ms": 0.813,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "ndcg": 1.0,
+    "citations_correct": 2,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g43",
+    "category": "no_answer",
+    "query": "月球背面的平均地表温度是多少？",
+    "expected": [],
+    "retrieved": [],
+    "ms": 0.3649,
+    "recall": null,
+    "mrr": null,
+    "ndcg": null,
+    "citations_correct": 0,
+    "citation_count": 0,
+    "abstained": true
+  },
+  {
+    "mode": "hybrid",
+    "id": "g44",
+    "category": "no_answer",
+    "query": "如何烤一份巧克力曲奇？",
+    "expected": [],
+    "retrieved": [
+      "waste_classification:931bd8b762906883"
+    ],
+    "ms": 0.2965,
+    "recall": null,
+    "mrr": null,
+    "ndcg": null,
+    "citations_correct": 0,
+    "citation_count": 1,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g45",
+    "category": "no_answer",
+    "query": "上海各区本月补贴申请截止日是哪天？",
+    "expected": [],
+    "retrieved": [
+      "policy:e5bf83d537170a6c",
+      "waste_classification:ef71a9a78e8d3d3f",
+      "policy:a2c9394f803d399a",
+      "policy:bb252034001d768e"
+    ],
+    "ms": 0.4932,
+    "recall": null,
+    "mrr": null,
+    "ndcg": null,
+    "citations_correct": 0,
+    "citation_count": 4,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g46",
+    "category": "no_answer",
+    "query": "2026 年杨浦某项目的官方核证减排证书编号是什么？",
+    "expected": [],
+    "retrieved": [
+      "carbon_accounting:4da9bfd47c78382d",
+      "carbon_accounting:6c84662e4915dd98",
+      "carbon_accounting:eef69f4724c78dc0",
+      "carbon_accounting:880f24b86b15e967",
+      "esg_sdg:bf0be83804af168a"
+    ],
+    "ms": 0.6118,
+    "recall": null,
+    "mrr": null,
+    "ndcg": null,
+    "citations_correct": 0,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g47",
+    "category": "no_answer",
+    "query": "GB/T 25177 最新版每项检测的精确限值是多少？",
+    "expected": [],
+    "retrieved": [
+      "waste_classification:931bd8b762906883",
+      "policy:a2c9394f803d399a",
+      "policy:e5bf83d537170a6c",
+      "waste_classification:d66dc3a8afbfbaa2",
+      "policy:bb252034001d768e"
+    ],
+    "ms": 0.5957,
+    "recall": null,
+    "mrr": null,
+    "ndcg": null,
+    "citations_correct": 0,
+    "citation_count": 5,
+    "abstained": false
+  },
+  {
+    "mode": "hybrid",
+    "id": "g48",
+    "category": "no_answer",
+    "query": "建筑固废核算的最新官方上海电网排放因子是多少？",
+    "expected": [],
+    "retrieved": [
+      "carbon_accounting:6c84662e4915dd98",
+      "policy:e5bf83d537170a6c",
+      "waste_classification:931bd8b762906883",
+      "carbon_accounting:eef69f4724c78dc0",
+      "carbon_accounting:4da9bfd47c78382d"
+    ],
+    "ms": 0.7037,
+    "recall": null,
+    "mrr": null,
+    "ndcg": null,
+    "citations_correct": 0,
+    "citation_count": 5,
+    "abstained": false
+  }
+]

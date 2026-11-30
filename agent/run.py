@@ -26,4 +26,4 @@ except ImportError:
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("agent.api.main:app", host="0.0.0.0", port=int(os.environ.get("AGENT_PORT", 8100)), reload=False)
+    uvicorn.run("agent.api.main:app", host=os.getenv("AGENT_HOST", "127.0.0.1"), port=int(os.environ.get("AGENT_PORT", 8100)), reload=False, access_log=False)
